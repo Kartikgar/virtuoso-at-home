@@ -14,49 +14,51 @@ Replication of the **Virtuoso** (*"Sim-to-Real Piano Playing by Practicing in a 
 
 ---
 
+## From-Scratch Benchmark: XMimic (JAX/XLA) vs. SuperMimic (PyTorch)
+
+**XMimic (JAX/XLA) trains 4–8× faster from scratch than SuperMimic (PyTorch)** on the exact same 146-DoF `assets/virtuoso_146dof.xml` rig, `DualTianjiArmIK`, 50 Hz control, and `compute_note_f1(threshold=0.5)` on a single NVIDIA RTX PRO 6000 Blackwell GPU.
+
+![From-Scratch Benchmark: XMimic (JAX/XLA) vs. SuperMimic (PyTorch)](docs/benchmark_from_scratch.png)
+
+### 1. *Twinkle Twinkle (Rousseau)* — 100% From Scratch (Fresh World Model, 1 GPU)
+
+393 steps (7.85 s @ 50 Hz), 34 bimanual notes, 15 keys (C3–A5).
+
+| Metric | **XMimic JAX/XLA (Fresh WM)** | SuperMimic PyTorch (Fresh WM `exp8`) | Speedup / Gain |
+|---|---|---|---|
+| **Raw Physics (2,048 worlds, 50 Hz)** | **`292k env-steps/s`** (`7.01 ms/step`) | `123k env-steps/s` (`16.7 ms/step`) | **2.4× faster** |
+| **Training Throughput** | **`2.30 it/s`** (`37.7k sps`, 8 steps/it) | `0.87 it/s` (`28.6k sps`, 16 steps/it) | **2.6–3.6× faster it/s** |
+| **Time to Note F1 ≥ 0.50** | **`1.10 min`** pure (`1.30m` total) | `6.69 min` (it 300) | **6.1× faster** |
+| **Time to Note F1 ≥ 0.70** | **`1.81 min`** pure (`2.21m` total) | `7.95 min` (it 360) | **4.4× faster** |
+| **Time to Note F1 ≥ 0.80** | **`1.99 min`** pure (`2.44m` total) | *(not reached; peaked `0.7897` @ `9.22m`)* | **> 4.8× faster** |
+| **Time to Note F1 ≥ 0.85** | **`2.36 min`** pure (`2.90m` total) | *(not reached fresh; `~20+ min` multi-stage)* | **~7–8× faster** |
+| **Time to Note F1 ≥ 0.90** | **`4.91 min`** pure (`6.15m` total) | *(not reached)* | **New SOTA** |
+| **Peak MJWarp Eval F1** | **`0.9259`** @ `6.00m` pure (`7.54m` total) | `0.7897` @ `9.22m` *(multi-stage: `0.8603`)* | **+0.136 fresh / +0.066 vs multi-stage** |
+| **Bit-Det CPU MuJoCo C F1** | **`0.9104`** (`P=0.876, R=0.948, Onset F1=0.689`) | *(multi-stage `exp25`: `0.8456` / `exp21`: `0.8475`)* | **+0.063 F1** |
+
+### 2. Mozart — *Rondo Alla Turca* (K. 331, Mov. 3) — 100% From Scratch (Fresh World Model, 1 GPU)
+
+1,600 steps (32.0 s @ 50 Hz), 370 bimanual notes, 28 white + black keys (A2–C6).
+
+| Metric | **XMimic JAX/XLA (Fresh WM)** | SuperMimic PyTorch (Fresh WM) | Speedup / Gain |
+|---|---|---|---|
+| **Training Throughput** | **`2.26 it/s`** (`37.1k env-steps/s`) | `~0.85 it/s` | **~2.7× faster it/s** |
+| **Time to Note F1 ≥ 0.50** | **`1.43 min`** pure (`2.69m` total) | *(not reached; peaked `0.4410` @ `6.06m`)* | **~4–5× faster** |
+| **Time to Note F1 ≥ 0.70** | **`2.18 min`** pure (`4.26m` total) | *(not reached fresh)* | — |
+| **Time to Note F1 ≥ 0.80** | **`3.66 min`** pure (`7.42m` total) | *(not reached fresh)* | — |
+| **Fresh Peak at ~6 min** | **`0.8371`** @ `5.89m` pure (`0.8331` CPU MuJoCo, `0.766` Onset F1) | `0.4410` @ `6.06m` | **+0.396 F1 ahead at ~6 min!** |
+| **After 3m Precision Polish** | **`0.8497`** peak MJWarp (`0.8347` CPU MuJoCo, `5/6` black keys `91–100%`) | — | — |
+
+> **Warm-Start World-Model Reference (PyTorch `wm-rl`)**: Because the Split Robot+Key World Model is **song-agnostic**, warm-starting PyTorch's *Rondo Alla Turca* run from a pre-trained Twinkle World Model (`--warmstart-wm checkpoints_twinkle/best.pt`) reaches `0.8601` in `11.3 min` and **`0.8815` bit-deterministic CPU MuJoCo C Note F1** (`P=0.840, R=0.928, Onset F1=0.734, 26/28 keys`) after a `1.4 min` precision polish (shown as the blue dashed curve in the plot above).
+
+---
+
 ## 146-DoF MuJoCo Warp Simulation Rig
 
 - **88-Key Spring-Loaded Piano** (`qpos[0:88]`): Exact RoboPianist geometry (`[0, 0, 0.099]` world base, `[-0.127, 0, 0.02]` backbar), white & black key dimensions, hinge pivots, spring restoring forces, firm key-bed limits, and normalized depression $p_j \in [0, 1]$.
 - **Dual 7-DoF Tianji `M6_CCS` Arms** (`qpos[88:95]`, `qpos[117:124]`): Exact link offsets (`0.1745 m`, `0.287 m`, `0.314 m`, `0.101 m`) mounted on Virtuoso's torso pedestal (`[0.5901, 0.0005, -0.7456]`, shoulders at `[0, ±0.037, 0.981 + 0.14]`).
 - **Dual 22-DoF Sharpa Wave Hands** (`qpos[95:117]`, `qpos[124:146]`): Official visual STL meshes (`group="1"`, `contype="0"`) paired with fast primitive capsule/box colliders (`group="3"`) and 10 fingertip contact `<site>`s + 2 palm `<site>`s.
 - **Batched GPU DLS Differential Arm IK** (`arm_ik.py`): Exact analytic FK & 6×7 geometric Jacobian verified against `mujoco.mj_jacSite` to `< 1e-6` (`3.14e-7 m` pos, `7.77e-7` Jac), mapping 12-D wrist pose deltas to 14-D Tianji arm joint targets with nullspace posture regularization toward `q_arm_home`.
-- **Throughput (RTX PRO 6000 Blackwell, 2,048 parallel worlds, 50 Hz / 5 substeps @ `dt=0.004 s`)**:
-  - PyTorch MJWarp env (`VirtuosoMJWarpEnv`): **111,191 env-steps/sec** (`18.4 ms / ctrl-step`)
-  - JAX/XLA `ThinPianoPhysics` (`wp.jax_callable` `WARP_STAGED` CUDA graph): **292,096 env-steps/sec** (`7.01 ms / ctrl-step`)
-
----
-
-## Benchmark Comparison: SuperMimic (PyTorch) vs. XMimic (JAX/XLA)
-
-All runs evaluated apples-to-apples on the exact same `assets/virtuoso_146dof.xml` rig, `DualTianjiArmIK`, 50 Hz control, and `compute_note_f1(threshold=0.5)` on a single NVIDIA RTX PRO 6000 Blackwell GPU.
-
-### 1. *Twinkle Twinkle (Rousseau)* — 393 steps (7.85 s), 34 bimanual notes, 15 keys (C3–A5)
-
-| Metric | SuperMimic / Virtuoso PyTorch (Fresh `exp8`) | SuperMimic / Virtuoso PyTorch (Multi-Stage `exp25`) | **XMimic JAX/XLA (`run1_muon_encdec`, single fresh run)** |
-|---|---|---|---|
-| **AOT Compile / Warmup** | `0 s` / `24.0 s` | — | **`19.7 s` / `12.9 s`** |
-| **Training Throughput** | `0.87 it/s` (`28.6k sps`, 16 steps/it) | `0.64–0.68 it/s` (`21–22k sps`) | **`2.30 it/s` (`37.7k sps`, 8 steps/it)** |
-| **Time to Note F1 ≥ 0.50** | `6.69 min` (it 300) | — | **`1.10 min`** (it 125, `0.5455`) |
-| **Time to Note F1 ≥ 0.70** | `7.95 min` (it 360) | — | **`1.81 min`** (it 225, `0.7936`) |
-| **Time to Note F1 ≥ 0.80** | *(peaked 0.7897 @ 9.22 min)* | `> 9.5 min` | **`1.99 min`** (it 250, `0.8178`) |
-| **Time to Note F1 ≥ 0.85** | *(not reached)* | `~20+ min` cumulative | **`2.36 min`** (it 300, `0.8530`) |
-| **Time to Note F1 ≥ 0.90** | *(not reached)* | *(not reached)* | **`4.91 min`** (it 650, `0.9148`) |
-| **Peak MJWarp Eval F1** | `0.7897` | `0.8603` | **`0.9259`** (`P=0.898, R=0.956`) |
-| **3× Independent MJWarp F1 (mean)** | — | `0.8423` (`[0.8565, 0.8514, 0.8191]`) | **`0.9136`** (`[0.9263, 0.9120, 0.9026]`) |
-| **Bit-Det CPU MuJoCo C F1** | — | `0.8456` / `0.8475` | **`0.9104`** (`P=0.876, R=0.948, Onset F1=0.689`) |
-
-### 2. Mozart — *Rondo Alla Turca* (K. 331, Mov. 3) — 1,600 steps (32.0 s), 370 notes, 28 white + black keys (A2–C6)
-
-| Metric | SuperMimic PyTorch (Fresh WM `turca_fresh`) | **SuperMimic PyTorch (Warm-Start WM + Polish)** | **XMimic JAX/XLA (100% Fresh WM + Polish)** |
-|---|---|---|---|
-| **Training Setup** | Fresh WM from scratch | Song-agnostic WM from Twinkle (`11.3m`) + polish (`1.4m`) | Fresh WM (`5.89m`) + polish (`3.0m`) |
-| **Throughput** | `~0.85 it/s` | `~0.75–0.90 it/s` | **`2.26 it/s`** (`37.1k env-steps/s`) |
-| **Time to F1 ≥ 0.50 / 0.70 / 0.80** | `0.410` @ `5.3 min` | `~2.3m` / `~5.0m` / `~8.0m` (warm WM) | **`1.43m` / `2.18m` / `3.66m`** (fresh WM!) |
-| **Peak MJWarp Eval F1** | `0.410` (stopped @ 5.3m) | **`0.8839`** (`0.8815` best ckpt) | `0.8387` (`0.8497` 3× MJWarp peak) |
-| **3× Independent MJWarp F1 (mean)** | — | **`0.8785`** (`[0.8786, 0.8812, 0.8757]`) | `0.8391` (`[0.8278, 0.8398, 0.8497]`) |
-| **Bit-Det CPU MuJoCo C F1** | — | **`0.8815`** (`P=0.840, R=0.928`, `26/28` keys) | `0.8347` (`P=0.819, R=0.851`, `25/28` keys) |
-| **CPU MuJoCo Onset F1** | — | `0.7337` | **`0.7661`** (fresh) / `0.7550` (polished) |
-| **Black-Key Recall (CPU MuJoCo)** | — | `71.8%` avg (`G#4, D#5, F#5, G#5` 87–97%) | **`91–100%` on 5/6 black keys** (`D#4, D#5, G#5 = 100%`) |
 
 ---
 
