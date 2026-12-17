@@ -16,40 +16,44 @@ Replication of the **Virtuoso** (*"Sim-to-Real Piano Playing by Practicing in a 
 
 ## From-Scratch Benchmark: XMimic (JAX/XLA) vs. SuperMimic (PyTorch)
 
-**XMimic (JAX/XLA) trains 4–8× faster from scratch than SuperMimic (PyTorch)** on the exact same 146-DoF `assets/virtuoso_146dof.xml` rig, `DualTianjiArmIK`, 50 Hz control, and `compute_note_f1(threshold=0.5)` on a single NVIDIA RTX PRO 6000 Blackwell GPU.
+**XMimic (JAX/XLA) trains 5–6.5× faster from scratch than SuperMimic (PyTorch)** on the exact same 146-DoF `assets/virtuoso_146dof.xml` rig, `DualTianjiArmIK`, 50 Hz control, and `compute_note_f1(threshold=0.5)` on a single NVIDIA RTX PRO 6000 Blackwell GPU.
 
 ![From-Scratch Benchmark: XMimic (JAX/XLA) vs. SuperMimic (PyTorch)](docs/benchmark_from_scratch.png)
 
-### 1. *Twinkle Twinkle (Rousseau)* — 100% From Scratch (Fresh World Model, 1 GPU)
+### 1. *Twinkle Twinkle (Rousseau)* — 100% From Scratch (Fresh World Model, Single Stage, 1 GPU)
 
 393 steps (7.85 s @ 50 Hz), 34 bimanual notes, 15 keys (C3–A5).
 
-| Metric | **XMimic JAX/XLA (Fresh WM)** | SuperMimic PyTorch (Fresh WM `exp8`) | Speedup / Gain |
+| Metric | **XMimic JAX/XLA (Fresh WM)** | SuperMimic PyTorch (Fresh WM, 25m) | Speedup / Gain |
 |---|---|---|---|
 | **Raw Physics (2,048 worlds, 50 Hz)** | **`292k env-steps/s`** (`7.01 ms/step`) | `123k env-steps/s` (`16.7 ms/step`) | **2.4× faster** |
-| **Training Throughput** | **`2.30 it/s`** (`37.7k sps`, 8 steps/it) | `0.87 it/s` (`28.6k sps`, 16 steps/it) | **2.6–3.6× faster it/s** |
-| **Time to Note F1 ≥ 0.50** | **`1.10 min`** pure (`1.30m` total) | `6.69 min` (it 300) | **6.1× faster** |
-| **Time to Note F1 ≥ 0.70** | **`1.81 min`** pure (`2.21m` total) | `7.95 min` (it 360) | **4.4× faster** |
-| **Time to Note F1 ≥ 0.80** | **`1.99 min`** pure (`2.44m` total) | *(not reached; peaked `0.7897` @ `9.22m`)* | **> 4.8× faster** |
-| **Time to Note F1 ≥ 0.85** | **`2.36 min`** pure (`2.90m` total) | *(not reached fresh; `~20+ min` multi-stage)* | **~7–8× faster** |
-| **Time to Note F1 ≥ 0.90** | **`4.91 min`** pure (`6.15m` total) | *(not reached)* | **New SOTA** |
-| **Peak MJWarp Eval F1** | **`0.9259`** @ `6.00m` pure (`7.54m` total) | `0.7897` @ `9.22m` *(multi-stage: `0.8603`)* | **+0.136 fresh / +0.066 vs multi-stage** |
-| **Bit-Det CPU MuJoCo C F1** | **`0.9104`** (`P=0.876, R=0.948, Onset F1=0.689`) | *(multi-stage `exp25`: `0.8456` / `exp21`: `0.8475`)* | **+0.063 F1** |
+| **Pure Training Throughput** | **`2.30 it/s`** (`37.7k sps`, 8 steps/it) | `0.87 it/s` (`28.4k sps`, 16 steps/it) | **2.6× faster it/s** |
+| **Wall-Clock Throughput (incl. evals)** | **`1.77 it/s`** (`29.0k sps`) | `0.75 it/s` (`24.4k sps`) | **2.4× faster it/s** |
+| **Time to Note F1 ≥ 0.50** | **`1.10 min`** pure (**`1.30m`** total) | `5.22 min` total (it 225, `0.5033`) | **4.0× total / 4.7× pure** |
+| **Time to Note F1 ≥ 0.70** | **`1.81 min`** pure (**`2.21m`** total) | `6.85 min` total (it 300, `0.7376`) | **3.1× total / 3.8× pure** |
+| **Time to Note F1 ≥ 0.80** | **`1.99 min`** pure (**`2.44m`** total) | `10.63 min` total (it 475, `0.8063`) | **4.4× total / 5.3× pure** |
+| **Time to Note F1 ≥ 0.85** | **`2.36 min`** pure (**`2.90m`** total) | `15.34 min` total (it 675, `0.8531`) | **5.3× total / 6.5× pure** |
+| **Time to Note F1 ≥ 0.90** | **`4.91 min`** pure (**`6.15m`** total) | *(not reached within 25.0m; peak `0.8834`)* | **New SOTA** |
+| **Peak MJWarp Eval F1** | **`0.9259`** @ `6.00m` pure (`7.54m` total) | `0.8834` @ `22.39m` total (it 1000) | **+0.0425 F1 in 3× less time** |
+| **3× Independent MJWarp F1 (mean)** | **`0.9136`** (`[0.9263, 0.9120, 0.9026]`) | `0.8776` (`[0.8775, 0.8824, 0.8729]`) | **+0.0360 F1** |
+| **Bit-Det CPU MuJoCo C F1** | **`0.9104`** (`P=0.876, R=0.948, Onset=0.689`, 15/15 keys) | `0.8820` (`P=0.867, R=0.898, Onset=0.629`, 14/15 keys) | **+0.0284 F1 / +0.060 Onset** |
 
-### 2. Mozart — *Rondo Alla Turca* (K. 331, Mov. 3) — 100% From Scratch (Fresh World Model, 1 GPU)
+### 2. Mozart — *Rondo Alla Turca* (K. 331, Mov. 3) — 100% From Scratch (Fresh World Model, Single Stage, 1 GPU)
 
 1,600 steps (32.0 s @ 50 Hz), 370 bimanual notes, 28 white + black keys (A2–C6).
 
-| Metric | **XMimic JAX/XLA (Fresh WM)** | SuperMimic PyTorch (Fresh WM) | Speedup / Gain |
+| Metric | **XMimic JAX/XLA (Fresh WM, 1500 it)** | SuperMimic PyTorch (Fresh WM, 25m) | Speedup / Gain |
 |---|---|---|---|
-| **Training Throughput** | **`2.26 it/s`** (`37.1k env-steps/s`) | `~0.85 it/s` | **~2.7× faster it/s** |
-| **Time to Note F1 ≥ 0.50** | **`1.43 min`** pure (`2.69m` total) | *(not reached; peaked `0.4410` @ `6.06m`)* | **~4–5× faster** |
-| **Time to Note F1 ≥ 0.70** | **`2.18 min`** pure (`4.26m` total) | *(not reached fresh)* | — |
-| **Time to Note F1 ≥ 0.80** | **`3.66 min`** pure (`7.42m` total) | *(not reached fresh)* | — |
-| **Fresh Peak at ~6 min** | **`0.8371`** @ `5.89m` pure (`0.8331` CPU MuJoCo, `0.766` Onset F1) | `0.4410` @ `6.06m` | **+0.396 F1 ahead at ~6 min!** |
-| **After 3m Precision Polish** | **`0.8497`** peak MJWarp (`0.8347` CPU MuJoCo, `5/6` black keys `91–100%`) | — | — |
+| **Pure Training Throughput** | **`2.23 it/s`** (`36.5k env-steps/s`) | `0.90 it/s` (`29.4k env-steps/s`) | **2.5× faster it/s** |
+| **Wall-Clock Throughput (incl. evals)** | **`1.70 it/s`** (`27.9k env-steps/s`) | `0.57 it/s` (`18.6k env-steps/s`) | **3.0× faster it/s** |
+| **Time to Note F1 ≥ 0.50** | **`2.16 min`** pure (**`2.64m`** total, it 250) | `13.89 min` total (it 475, `0.5481`) | **5.3× total / 6.4× pure** |
+| **Time to Note F1 ≥ 0.70** | **`2.91 min`** pure (**`3.60m`** total, it 350) | *(not reached within 25.0m; peak `0.6817`)* | **> 7× faster** |
+| **Time to Note F1 ≥ 0.80** | **`4.41 min`** pure (**`5.54m`** total, it 550) | *(not reached within 25.0m)* | — |
+| **Peak MJWarp Eval F1** | **`0.8491`** @ `8.92m` pure (`11.33m` total, Onset `0.784`) | `0.6817` @ `25.01m` total (it 850, Onset `0.499`) | **+0.1674 F1 in < half the time!** |
+| **3× Independent MJWarp F1 (mean)** | **`0.8359`** (`[0.8382, 0.8368, 0.8326]`) | `0.6742` (`[0.6805, 0.6759, 0.6661]`) | **+0.1617 F1** |
+| **Bit-Det CPU MuJoCo C F1** | **`0.8336`** (`P=0.795, R=0.876, Onset=0.759`, 26/28 keys) | `0.6637` (`P=0.830, R=0.553, Onset=0.489`, 14/28 keys) | **+0.1699 F1 / +0.270 Onset** |
 
-> **Warm-Start World-Model Reference (PyTorch `wm-rl`)**: Because the Split Robot+Key World Model is **song-agnostic**, warm-starting PyTorch's *Rondo Alla Turca* run from a pre-trained Twinkle World Model (`--warmstart-wm checkpoints_twinkle/best.pt`) reaches `0.8601` in `11.3 min` and **`0.8815` bit-deterministic CPU MuJoCo C Note F1** (`P=0.840, R=0.928, Onset F1=0.734, 26/28 keys`) after a `1.4 min` precision polish (shown as the blue dashed curve in the plot above).
+> **Warm-Start World-Model Reference (PyTorch `wm-rl`)**: Because the Split Robot+Key World Model is **song-agnostic**, warm-starting PyTorch's *Rondo Alla Turca* run from a pre-trained Twinkle World Model (`--warmstart-wm checkpoints_twinkle/best.pt`) reaches `0.8601` in `11.33 min` and **`0.8815` bit-deterministic CPU MuJoCo C Note F1** (`P=0.840, R=0.928, Onset F1=0.734, 26/28 keys`) after a `1.4 min` precision polish (shown as the blue dashed curve in the plot above).
 
 ---
 

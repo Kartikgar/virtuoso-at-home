@@ -169,7 +169,11 @@ def main(cfg: XMimicPianoConfig) -> None:
         # Real-sim deterministic full-song evaluation (exact same XML + IK + compute_note_f1)
         t_ev = time.perf_counter()
         ev_avg = trainer.evaluate_policy_pair(eval_compiled, consts, avg_copy)
-        ev_live = trainer.evaluate_policy_pair(eval_compiled, consts, live_copy) if cfg.pi_ema > 0.0 else ev_avg
+        ev_live = (
+            trainer.evaluate_policy_pair(eval_compiled, consts, live_copy)
+            if (cfg.pi_ema > 0.0 and cfg.eval_both)
+            else ev_avg
+        )
         ev_s = time.perf_counter() - t_ev
         eval_total_s += ev_s
 

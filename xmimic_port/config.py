@@ -192,6 +192,7 @@ class XMimicPianoConfig:
     out_dir: str = "xmimic_port/outputs/run1"
     resume_ckpt: str = ""
     imag_remat: str = "none"  # none | dots | full
+    eval_both: int = 1  # 1 = evaluate both EMA and live; 0 = EMA only (2x faster eval on long songs)
 
     @property
     def wrist_pos_scale(self) -> tuple[float, float, float]:
