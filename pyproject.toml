@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "virtuoso-sharpa"
+version = "0.1.0"
+description = "146-DoF MuJoCo Warp bimanual piano environment (Tianji arms + Sharpa Wave hands) and Virtuoso differentiable world-model RL"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "mujoco>=3.2.7",
+    "warp-lang>=1.7.0",
+    "mujoco-warp",
+    "pretty_midi>=0.2.10",
+    "imageio[ffmpeg]>=2.34",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "pytest>=8.0",
+    "trimesh>=4.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["virtuoso_sharpa*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

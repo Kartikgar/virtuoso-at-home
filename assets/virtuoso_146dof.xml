@@ -1,0 +1,937 @@
+<mujoco model="virtuoso_sharpa_146dof">
+  <compiler angle="radian" autolimits="true" />
+  <option timestep="0.004" integrator="implicitfast" iterations="20" ls_iterations="20" cone="pyramidal" gravity="0 0 -9.81" />
+  <size njmax="320" nconmax="64" />
+  <visual>
+    <global offwidth="1280" offheight="720" fovy="45" />
+    <headlight diffuse="0.55 0.55 0.58" ambient="0.28 0.28 0.30" specular="0.3 0.3 0.3" />
+    <quality shadowsize="2048" />
+  </visual>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.16 0.19 0.24" rgb2="0.07 0.08 0.11" width="512" height="512" />
+    <texture name="floor_tex" type="2d" builtin="checker" rgb1="0.18 0.19 0.21" rgb2="0.14 0.15 0.17" width="512" height="512" mark="edge" markrgb="0.22 0.23 0.25" />
+    <material name="floor_mat" texture="floor_tex" texrepeat="8 8" reflectance="0.08" />
+    <material name="white_key_mat" rgba="0.94 0.93 0.90 1" specular="0.35" shininess="0.5" />
+    <material name="black_key_mat" rgba="0.08 0.08 0.10 1" specular="0.45" shininess="0.6" />
+    <material name="piano_case_mat" rgba="0.10 0.09 0.11 1" specular="0.35" shininess="0.4" />
+    <mesh name="tianji_base" file="meshes/tianji/tianji_base.stl" />
+    <mesh name="tianji_link1" file="meshes/tianji/tianji_link1.stl" />
+    <mesh name="tianji_link2" file="meshes/tianji/tianji_link2.stl" />
+    <mesh name="tianji_link2_r" file="meshes/tianji/tianji_link2_r.stl" />
+    <mesh name="tianji_link3" file="meshes/tianji/tianji_link3.stl" />
+    <mesh name="tianji_link4" file="meshes/tianji/tianji_link4.stl" />
+    <mesh name="tianji_link5" file="meshes/tianji/tianji_link5.stl" />
+    <mesh name="tianji_link5_r" file="meshes/tianji/tianji_link5_r.stl" />
+    <mesh name="tianji_link6" file="meshes/tianji/tianji_link6.stl" />
+    <mesh name="tianji_link7" file="meshes/tianji/tianji_link7.stl" />
+    <mesh name="tianji_link7_r" file="meshes/tianji/tianji_link7_r.stl" />
+    <mesh name="left_sharpa_flange" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/flange_B.STL" />
+    <mesh name="left_sharpa_wrist" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/wrist_B.STL" />
+    <mesh name="left_sharpa_left_hand_C_MC_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/left_hand_C_MC_visual_.STL" />
+    <mesh name="left_sharpa_left_thumb_CMC_VL_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/left_thumb_CMC_VL.STL" />
+    <mesh name="left_sharpa_left_thumb_MC_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/left_thumb_MC_visual.STL" />
+    <mesh name="left_sharpa_left_thumb_MCP_VL_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/left_thumb_MCP_VL_visual.STL" />
+    <mesh name="left_sharpa_left_thumb_PP_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/left_thumb_PP_visual.STL" />
+    <mesh name="left_sharpa_left_thumb_DP_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/DP_Visual_HB1_TH.STL" />
+    <mesh name="left_sharpa_thumb_elastomer" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/elastomer_HB1_TH.STL" />
+    <mesh name="left_sharpa_left_MCP_VL_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/left_MCP_VL_visual.STL" />
+    <mesh name="left_sharpa_left_PP_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/left_PP_visual.STL" />
+    <mesh name="left_sharpa_left_MP_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/left_MP_visual.STL" />
+    <mesh name="left_sharpa_left_DP_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/DP_visual_HB1_4F.STL" />
+    <mesh name="left_sharpa_elastomer" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/elastomer_HB1_4F.STL" />
+    <mesh name="left_sharpa_left_pinky_MC_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/left_sharpa_wave/meshes/left_pinky_MC_visual.STL" />
+    <mesh name="right_sharpa_flange" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/flange_B.STL" />
+    <mesh name="right_sharpa_wrist" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/wrist_B.STL" />
+    <mesh name="right_sharpa_right_hand_C_MC_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/right_hand_C_MC_visual_.STL" />
+    <mesh name="right_sharpa_right_thumb_CMC_VL_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/right_thumb_CMC_VL_visual.STL" />
+    <mesh name="right_sharpa_right_thumb_MC_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/right_thumb_MC_visual.STL" />
+    <mesh name="right_sharpa_right_thumb_MCP_VL_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/right_thumb_MCP_VL_visual.STL" />
+    <mesh name="right_sharpa_right_thumb_PP_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/right_thumb_PP_visual.STL" />
+    <mesh name="right_sharpa_right_thumb_DP_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/DP_Visual_HB1_TH.STL" />
+    <mesh name="right_sharpa_thumb_elastomer" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/elastomer_HB1_TH.STL" />
+    <mesh name="right_sharpa_right_MCP_VL_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/right_MCP_VL_visual.STL" />
+    <mesh name="right_sharpa_right_PP_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/right_PP_visual.STL" />
+    <mesh name="right_sharpa_right_MP_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/right_MP_visual.STL" />
+    <mesh name="right_sharpa_right_DP_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/DP_visual_HB1_4F.STL" />
+    <mesh name="right_sharpa_elastomer" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/elastomer_HB1_4F.STL" />
+    <mesh name="right_sharpa_right_pinky_MC_visual" file="../third_party/sharpa-urdf-usd-xml/wave_01/right_sharpa_wave/meshes/right_pinky_MC_visual.STL" />
+  </asset>
+  <default>
+    <default class="white_key">
+      <geom type="box" material="white_key_mat" size="0.075 0.01125 0.01125" mass="0.04" contype="0" conaffinity="1" friction="0.4 0.005 0.0001" />
+      <joint type="hinge" axis="0 1 0" pos="-0.075 0 0" damping="0.05" armature="0.001" stiffness="2.0" springref="-0.01745329" range="0 0.066568164" solreflimit="0.005 1.0" solimplimit="0.95 0.99 0.0005" />
+    </default>
+    <default class="black_key">
+      <geom type="box" material="black_key_mat" size="0.045 0.005 0.009" mass="0.02" contype="0" conaffinity="1" friction="0.4 0.005 0.0001" />
+      <joint type="hinge" axis="0 1 0" pos="-0.045 0 0" damping="0.05" armature="0.001" stiffness="2.0" springref="-0.01745329" range="0 0.088655882" solreflimit="0.005 1.0" solimplimit="0.95 0.99 0.0005" />
+    </default>
+    <default class="CMC_joint">
+      <joint armature="0.0032" frictionloss="0.132" damping="0.01" />
+    </default>
+    <default class="PCMC_joint">
+      <joint armature="0.0015" frictionloss="0.012" damping="0.005" />
+    </default>
+    <default class="MCP_joint">
+      <joint armature="0.00265" frictionloss="0.07456" damping="0.01" />
+    </default>
+    <default class="PIP_joint">
+      <joint armature="0.0015" frictionloss="0.01276" damping="0.005" />
+    </default>
+    <default class="DIP_joint">
+      <joint armature="0.0015" frictionloss="0.00379" damping="0.005" />
+    </default>
+    <default class="elastomer_geom">
+      <geom solref="0.02 0.95" solimp="0.9 0.95 0.001" friction="0.8 0.005 0.0001" />
+    </default>
+  </default>
+  <worldbody>
+    <light name="key_light" pos="0.4 -0.4 1.6" dir="-0.25 0.25 -1.0" diffuse="0.95 0.94 0.92" specular="0.35 0.35 0.35" castshadow="true" />
+    <light name="fill_light" pos="-0.3 0.6 1.2" dir="0.2 -0.3 -1.0" diffuse="0.40 0.45 0.55" specular="0.15 0.15 0.15" castshadow="false" />
+    <geom name="floor" type="plane" pos="0 0 -0.7456" size="4 4 0.1" material="floor_mat" contype="0" conaffinity="0" />
+    <camera name="hero_cam" pos="0.58 -0.62 0.56" xyaxes="0.72 0.69 0.0 -0.35 0.36 0.86" fovy="44" />
+    <camera name="top_cam" pos="0.08 0.0 0.88" xyaxes="0.0 1.0 0.0 -1.0 0.0 0.0" fovy="50" />
+    <camera name="front_cam" pos="-0.55 0.0 0.52" xyaxes="0.0 -1.0 0.0 0.55 0.0 0.83" fovy="46" />
+    <body name="piano" pos="0 0 0.099">
+      <body name="piano_base" pos="-0.127 0 0.02">
+        <geom name="piano_base_geom" type="box" size="0.05 0.6105 0.02" material="piano_case_mat" contype="0" conaffinity="1" />
+      </body>
+      <geom name="piano_bed_visual" type="box" pos="-0.035 0 -0.026" size="0.145 0.6405 0.024" material="piano_case_mat" group="1" contype="0" conaffinity="0" />
+      <geom name="piano_cheek_left" type="box" pos="-0.035 -0.628 0.005" size="0.145 0.017 0.040" material="piano_case_mat" group="1" contype="0" conaffinity="0" />
+      <geom name="piano_cheek_right" type="box" pos="-0.035 0.628 0.005" size="0.145 0.017 0.040" material="piano_case_mat" group="1" contype="0" conaffinity="0" />
+      <geom name="piano_leg_0" type="box" pos="-0.04 -0.56 -0.445" size="0.035 0.025 0.40" material="piano_case_mat" group="1" contype="0" conaffinity="0" />
+      <geom name="piano_leg_1" type="box" pos="-0.04 0.56 -0.445" size="0.035 0.025 0.40" material="piano_case_mat" group="1" contype="0" conaffinity="0" />
+      <body name="white_key_0" pos="0 -0.59925 0.01125">
+        <geom name="key_geom_0" class="white_key" />
+        <joint name="key_joint_0" class="white_key" />
+      </body>
+      <body name="black_key_1" pos="-0.03 -0.5875 0.026">
+        <geom name="key_geom_1" class="black_key" />
+        <joint name="key_joint_1" class="black_key" />
+      </body>
+      <body name="white_key_2" pos="0 -0.57575 0.01125">
+        <geom name="key_geom_2" class="white_key" />
+        <joint name="key_joint_2" class="white_key" />
+      </body>
+      <body name="white_key_3" pos="0 -0.55225 0.01125">
+        <geom name="key_geom_3" class="white_key" />
+        <joint name="key_joint_3" class="white_key" />
+      </body>
+      <body name="black_key_4" pos="-0.03 -0.54 0.026">
+        <geom name="key_geom_4" class="black_key" />
+        <joint name="key_joint_4" class="black_key" />
+      </body>
+      <body name="white_key_5" pos="0 -0.52875 0.01125">
+        <geom name="key_geom_5" class="white_key" />
+        <joint name="key_joint_5" class="white_key" />
+      </body>
+      <body name="black_key_6" pos="-0.03 -0.5165 0.026">
+        <geom name="key_geom_6" class="black_key" />
+        <joint name="key_joint_6" class="black_key" />
+      </body>
+      <body name="white_key_7" pos="0 -0.50525 0.01125">
+        <geom name="key_geom_7" class="white_key" />
+        <joint name="key_joint_7" class="white_key" />
+      </body>
+      <body name="white_key_8" pos="0 -0.48175 0.01125">
+        <geom name="key_geom_8" class="white_key" />
+        <joint name="key_joint_8" class="white_key" />
+      </body>
+      <body name="black_key_9" pos="-0.03 -0.4695 0.026">
+        <geom name="key_geom_9" class="black_key" />
+        <joint name="key_joint_9" class="black_key" />
+      </body>
+      <body name="white_key_10" pos="0 -0.45825 0.01125">
+        <geom name="key_geom_10" class="white_key" />
+        <joint name="key_joint_10" class="white_key" />
+      </body>
+      <body name="black_key_11" pos="-0.03 -0.446 0.026">
+        <geom name="key_geom_11" class="black_key" />
+        <joint name="key_joint_11" class="black_key" />
+      </body>
+      <body name="white_key_12" pos="0 -0.43475 0.01125">
+        <geom name="key_geom_12" class="white_key" />
+        <joint name="key_joint_12" class="white_key" />
+      </body>
+      <body name="black_key_13" pos="-0.03 -0.4225 0.026">
+        <geom name="key_geom_13" class="black_key" />
+        <joint name="key_joint_13" class="black_key" />
+      </body>
+      <body name="white_key_14" pos="0 -0.41125 0.01125">
+        <geom name="key_geom_14" class="white_key" />
+        <joint name="key_joint_14" class="white_key" />
+      </body>
+      <body name="white_key_15" pos="0 -0.38775 0.01125">
+        <geom name="key_geom_15" class="white_key" />
+        <joint name="key_joint_15" class="white_key" />
+      </body>
+      <body name="black_key_16" pos="-0.03 -0.3755 0.026">
+        <geom name="key_geom_16" class="black_key" />
+        <joint name="key_joint_16" class="black_key" />
+      </body>
+      <body name="white_key_17" pos="0 -0.36425 0.01125">
+        <geom name="key_geom_17" class="white_key" />
+        <joint name="key_joint_17" class="white_key" />
+      </body>
+      <body name="black_key_18" pos="-0.03 -0.352 0.026">
+        <geom name="key_geom_18" class="black_key" />
+        <joint name="key_joint_18" class="black_key" />
+      </body>
+      <body name="white_key_19" pos="0 -0.34075 0.01125">
+        <geom name="key_geom_19" class="white_key" />
+        <joint name="key_joint_19" class="white_key" />
+      </body>
+      <body name="white_key_20" pos="0 -0.31725 0.01125">
+        <geom name="key_geom_20" class="white_key" />
+        <joint name="key_joint_20" class="white_key" />
+      </body>
+      <body name="black_key_21" pos="-0.03 -0.305 0.026">
+        <geom name="key_geom_21" class="black_key" />
+        <joint name="key_joint_21" class="black_key" />
+      </body>
+      <body name="white_key_22" pos="0 -0.29375 0.01125">
+        <geom name="key_geom_22" class="white_key" />
+        <joint name="key_joint_22" class="white_key" />
+      </body>
+      <body name="black_key_23" pos="-0.03 -0.2815 0.026">
+        <geom name="key_geom_23" class="black_key" />
+        <joint name="key_joint_23" class="black_key" />
+      </body>
+      <body name="white_key_24" pos="0 -0.27025 0.01125">
+        <geom name="key_geom_24" class="white_key" />
+        <joint name="key_joint_24" class="white_key" />
+      </body>
+      <body name="black_key_25" pos="-0.03 -0.258 0.026">
+        <geom name="key_geom_25" class="black_key" />
+        <joint name="key_joint_25" class="black_key" />
+      </body>
+      <body name="white_key_26" pos="0 -0.24675 0.01125">
+        <geom name="key_geom_26" class="white_key" />
+        <joint name="key_joint_26" class="white_key" />
+      </body>
+      <body name="white_key_27" pos="0 -0.22325 0.01125">
+        <geom name="key_geom_27" class="white_key" />
+        <joint name="key_joint_27" class="white_key" />
+      </body>
+      <body name="black_key_28" pos="-0.03 -0.211 0.026">
+        <geom name="key_geom_28" class="black_key" />
+        <joint name="key_joint_28" class="black_key" />
+      </body>
+      <body name="white_key_29" pos="0 -0.19975 0.01125">
+        <geom name="key_geom_29" class="white_key" />
+        <joint name="key_joint_29" class="white_key" />
+      </body>
+      <body name="black_key_30" pos="-0.03 -0.1875 0.026">
+        <geom name="key_geom_30" class="black_key" />
+        <joint name="key_joint_30" class="black_key" />
+      </body>
+      <body name="white_key_31" pos="0 -0.17625 0.01125">
+        <geom name="key_geom_31" class="white_key" />
+        <joint name="key_joint_31" class="white_key" />
+      </body>
+      <body name="white_key_32" pos="0 -0.15275 0.01125">
+        <geom name="key_geom_32" class="white_key" />
+        <joint name="key_joint_32" class="white_key" />
+      </body>
+      <body name="black_key_33" pos="-0.03 -0.1405 0.026">
+        <geom name="key_geom_33" class="black_key" />
+        <joint name="key_joint_33" class="black_key" />
+      </body>
+      <body name="white_key_34" pos="0 -0.12925 0.01125">
+        <geom name="key_geom_34" class="white_key" />
+        <joint name="key_joint_34" class="white_key" />
+      </body>
+      <body name="black_key_35" pos="-0.03 -0.117 0.026">
+        <geom name="key_geom_35" class="black_key" />
+        <joint name="key_joint_35" class="black_key" />
+      </body>
+      <body name="white_key_36" pos="0 -0.10575 0.01125">
+        <geom name="key_geom_36" class="white_key" />
+        <joint name="key_joint_36" class="white_key" />
+      </body>
+      <body name="black_key_37" pos="-0.03 -0.0935 0.026">
+        <geom name="key_geom_37" class="black_key" />
+        <joint name="key_joint_37" class="black_key" />
+      </body>
+      <body name="white_key_38" pos="0 -0.08225 0.01125">
+        <geom name="key_geom_38" class="white_key" />
+        <joint name="key_joint_38" class="white_key" />
+      </body>
+      <body name="white_key_39" pos="0 -0.05875 0.01125">
+        <geom name="key_geom_39" class="white_key" />
+        <joint name="key_joint_39" class="white_key" />
+      </body>
+      <body name="black_key_40" pos="-0.03 -0.0465 0.026">
+        <geom name="key_geom_40" class="black_key" />
+        <joint name="key_joint_40" class="black_key" />
+      </body>
+      <body name="white_key_41" pos="0 -0.03525 0.01125">
+        <geom name="key_geom_41" class="white_key" />
+        <joint name="key_joint_41" class="white_key" />
+      </body>
+      <body name="black_key_42" pos="-0.03 -0.023 0.026">
+        <geom name="key_geom_42" class="black_key" />
+        <joint name="key_joint_42" class="black_key" />
+      </body>
+      <body name="white_key_43" pos="0 -0.01175 0.01125">
+        <geom name="key_geom_43" class="white_key" />
+        <joint name="key_joint_43" class="white_key" />
+      </body>
+      <body name="white_key_44" pos="0 0.01175 0.01125">
+        <geom name="key_geom_44" class="white_key" />
+        <joint name="key_joint_44" class="white_key" />
+      </body>
+      <body name="black_key_45" pos="-0.03 0.024 0.026">
+        <geom name="key_geom_45" class="black_key" />
+        <joint name="key_joint_45" class="black_key" />
+      </body>
+      <body name="white_key_46" pos="0 0.03525 0.01125">
+        <geom name="key_geom_46" class="white_key" />
+        <joint name="key_joint_46" class="white_key" />
+      </body>
+      <body name="black_key_47" pos="-0.03 0.0475 0.026">
+        <geom name="key_geom_47" class="black_key" />
+        <joint name="key_joint_47" class="black_key" />
+      </body>
+      <body name="white_key_48" pos="0 0.05875 0.01125">
+        <geom name="key_geom_48" class="white_key" />
+        <joint name="key_joint_48" class="white_key" />
+      </body>
+      <body name="black_key_49" pos="-0.03 0.071 0.026">
+        <geom name="key_geom_49" class="black_key" />
+        <joint name="key_joint_49" class="black_key" />
+      </body>
+      <body name="white_key_50" pos="0 0.08225 0.01125">
+        <geom name="key_geom_50" class="white_key" />
+        <joint name="key_joint_50" class="white_key" />
+      </body>
+      <body name="white_key_51" pos="0 0.10575 0.01125">
+        <geom name="key_geom_51" class="white_key" />
+        <joint name="key_joint_51" class="white_key" />
+      </body>
+      <body name="black_key_52" pos="-0.03 0.118 0.026">
+        <geom name="key_geom_52" class="black_key" />
+        <joint name="key_joint_52" class="black_key" />
+      </body>
+      <body name="white_key_53" pos="0 0.12925 0.01125">
+        <geom name="key_geom_53" class="white_key" />
+        <joint name="key_joint_53" class="white_key" />
+      </body>
+      <body name="black_key_54" pos="-0.03 0.1415 0.026">
+        <geom name="key_geom_54" class="black_key" />
+        <joint name="key_joint_54" class="black_key" />
+      </body>
+      <body name="white_key_55" pos="0 0.15275 0.01125">
+        <geom name="key_geom_55" class="white_key" />
+        <joint name="key_joint_55" class="white_key" />
+      </body>
+      <body name="white_key_56" pos="0 0.17625 0.01125">
+        <geom name="key_geom_56" class="white_key" />
+        <joint name="key_joint_56" class="white_key" />
+      </body>
+      <body name="black_key_57" pos="-0.03 0.1885 0.026">
+        <geom name="key_geom_57" class="black_key" />
+        <joint name="key_joint_57" class="black_key" />
+      </body>
+      <body name="white_key_58" pos="0 0.19975 0.01125">
+        <geom name="key_geom_58" class="white_key" />
+        <joint name="key_joint_58" class="white_key" />
+      </body>
+      <body name="black_key_59" pos="-0.03 0.212 0.026">
+        <geom name="key_geom_59" class="black_key" />
+        <joint name="key_joint_59" class="black_key" />
+      </body>
+      <body name="white_key_60" pos="0 0.22325 0.01125">
+        <geom name="key_geom_60" class="white_key" />
+        <joint name="key_joint_60" class="white_key" />
+      </body>
+      <body name="black_key_61" pos="-0.03 0.2355 0.026">
+        <geom name="key_geom_61" class="black_key" />
+        <joint name="key_joint_61" class="black_key" />
+      </body>
+      <body name="white_key_62" pos="0 0.24675 0.01125">
+        <geom name="key_geom_62" class="white_key" />
+        <joint name="key_joint_62" class="white_key" />
+      </body>
+      <body name="white_key_63" pos="0 0.27025 0.01125">
+        <geom name="key_geom_63" class="white_key" />
+        <joint name="key_joint_63" class="white_key" />
+      </body>
+      <body name="black_key_64" pos="-0.03 0.2825 0.026">
+        <geom name="key_geom_64" class="black_key" />
+        <joint name="key_joint_64" class="black_key" />
+      </body>
+      <body name="white_key_65" pos="0 0.29375 0.01125">
+        <geom name="key_geom_65" class="white_key" />
+        <joint name="key_joint_65" class="white_key" />
+      </body>
+      <body name="black_key_66" pos="-0.03 0.306 0.026">
+        <geom name="key_geom_66" class="black_key" />
+        <joint name="key_joint_66" class="black_key" />
+      </body>
+      <body name="white_key_67" pos="0 0.31725 0.01125">
+        <geom name="key_geom_67" class="white_key" />
+        <joint name="key_joint_67" class="white_key" />
+      </body>
+      <body name="white_key_68" pos="0 0.34075 0.01125">
+        <geom name="key_geom_68" class="white_key" />
+        <joint name="key_joint_68" class="white_key" />
+      </body>
+      <body name="black_key_69" pos="-0.03 0.353 0.026">
+        <geom name="key_geom_69" class="black_key" />
+        <joint name="key_joint_69" class="black_key" />
+      </body>
+      <body name="white_key_70" pos="0 0.36425 0.01125">
+        <geom name="key_geom_70" class="white_key" />
+        <joint name="key_joint_70" class="white_key" />
+      </body>
+      <body name="black_key_71" pos="-0.03 0.3765 0.026">
+        <geom name="key_geom_71" class="black_key" />
+        <joint name="key_joint_71" class="black_key" />
+      </body>
+      <body name="white_key_72" pos="0 0.38775 0.01125">
+        <geom name="key_geom_72" class="white_key" />
+        <joint name="key_joint_72" class="white_key" />
+      </body>
+      <body name="black_key_73" pos="-0.03 0.4 0.026">
+        <geom name="key_geom_73" class="black_key" />
+        <joint name="key_joint_73" class="black_key" />
+      </body>
+      <body name="white_key_74" pos="0 0.41125 0.01125">
+        <geom name="key_geom_74" class="white_key" />
+        <joint name="key_joint_74" class="white_key" />
+      </body>
+      <body name="white_key_75" pos="0 0.43475 0.01125">
+        <geom name="key_geom_75" class="white_key" />
+        <joint name="key_joint_75" class="white_key" />
+      </body>
+      <body name="black_key_76" pos="-0.03 0.447 0.026">
+        <geom name="key_geom_76" class="black_key" />
+        <joint name="key_joint_76" class="black_key" />
+      </body>
+      <body name="white_key_77" pos="0 0.45825 0.01125">
+        <geom name="key_geom_77" class="white_key" />
+        <joint name="key_joint_77" class="white_key" />
+      </body>
+      <body name="black_key_78" pos="-0.03 0.4705 0.026">
+        <geom name="key_geom_78" class="black_key" />
+        <joint name="key_joint_78" class="black_key" />
+      </body>
+      <body name="white_key_79" pos="0 0.48175 0.01125">
+        <geom name="key_geom_79" class="white_key" />
+        <joint name="key_joint_79" class="white_key" />
+      </body>
+      <body name="white_key_80" pos="0 0.50525 0.01125">
+        <geom name="key_geom_80" class="white_key" />
+        <joint name="key_joint_80" class="white_key" />
+      </body>
+      <body name="black_key_81" pos="-0.03 0.5175 0.026">
+        <geom name="key_geom_81" class="black_key" />
+        <joint name="key_joint_81" class="black_key" />
+      </body>
+      <body name="white_key_82" pos="0 0.52875 0.01125">
+        <geom name="key_geom_82" class="white_key" />
+        <joint name="key_joint_82" class="white_key" />
+      </body>
+      <body name="black_key_83" pos="-0.03 0.541 0.026">
+        <geom name="key_geom_83" class="black_key" />
+        <joint name="key_joint_83" class="black_key" />
+      </body>
+      <body name="white_key_84" pos="0 0.55225 0.01125">
+        <geom name="key_geom_84" class="white_key" />
+        <joint name="key_joint_84" class="white_key" />
+      </body>
+      <body name="black_key_85" pos="-0.03 0.5645 0.026">
+        <geom name="key_geom_85" class="black_key" />
+        <joint name="key_joint_85" class="black_key" />
+      </body>
+      <body name="white_key_86" pos="0 0.57575 0.01125">
+        <geom name="key_geom_86" class="white_key" />
+        <joint name="key_joint_86" class="white_key" />
+      </body>
+      <body name="white_key_87" pos="0 0.59925 0.01125">
+        <geom name="key_geom_87" class="white_key" />
+        <joint name="key_joint_87" class="white_key" />
+      </body>
+    </body>
+    <body name="torso_root" pos="0.5901 0.0005 -0.7456" quat="0 0 0 1">
+      <geom name="pedestal_base_visual" type="box" pos="0 0 0.06" size="0.22 0.24 0.06" rgba="0.16 0.17 0.20 1" group="1" contype="0" conaffinity="0" />
+      <geom name="pedestal_column_visual" type="cylinder" pos="0 0 0.52" size="0.065 0.46" rgba="0.22 0.24 0.28 1" group="1" contype="0" conaffinity="0" />
+      <body name="torso_top" pos="0 0 0.981">
+        <geom name="torso_chest_visual" type="box" pos="0 0 0.11" size="0.07 0.055 0.12" rgba="0.18 0.20 0.24 1" group="1" contype="0" conaffinity="0" />
+        <body name="left_base_link" pos="0 0.037 0.14" quat="0.70710528 -0.70710828 0 0">
+          <inertial pos="0.00032267 4.798e-05 0.04066353" mass="1.1962" fullinertia="0.00107329 0.00107003 0.00127315 -1.68e-06 -1.05e-05 -3.43e-06" />
+          <geom name="left_base_visual" type="mesh" mesh="tianji_base" group="1" contype="0" conaffinity="0" density="0" rgba="0.22 0.24 0.28 1" />
+          <body name="left_link1" pos="0 0 0.1745" quat="1 0 0 0" gravcomp="1">
+            <inertial pos="2.347e-05 0.0055715 -0.03075998" mass="1.9705" fullinertia="0.00492293 0.00526513 0.00188107 5.5e-06 1.93e-06 0.00033232" />
+            <joint name="left_joint1" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1066861 3.1066861" armature="0.08" damping="2" />
+            <geom name="left_link1_visual" type="mesh" mesh="tianji_link1" group="1" contype="0" conaffinity="0" density="0" rgba="0.90 0.91 0.93 1" />
+            <body name="left_link2" pos="0 0 0" quat="0.70710678 0.70710678 0 0" gravcomp="1">
+              <inertial pos="0.00013483 0.0617046 0.00950639" mass="2.24398" fullinertia="0.01194933 0.00361581 0.01098356 3.36e-06 9.1e-07 -0.00132804" />
+              <joint name="left_joint2" type="hinge" pos="0 0 0" axis="0 0 1" range="-2.0594885 2.0594885" armature="0.08" damping="2" />
+              <geom name="left_link2_visual" type="mesh" mesh="tianji_link2" group="1" contype="0" conaffinity="0" density="0" rgba="0.20 0.22 0.26 1" />
+              <body name="left_link3" pos="0 0.287 0" quat="0.70710678 -0.70710678 0 0" gravcomp="1">
+                <inertial pos="0.00968562 0.00246599 -0.04627302" mass="1.9242" fullinertia="0.00718224 0.00762563 0.00178597 4.413e-05 0.00089552 0.00022096" />
+                <joint name="left_joint3" type="hinge" pos="0 0 0" axis="0 0 1" range="-2.9321531 2.9321531" armature="0.05" damping="1.5" />
+                <geom name="left_link3_visual" type="mesh" mesh="tianji_link3" group="1" contype="0" conaffinity="0" density="0" rgba="0.90 0.91 0.93 1" />
+                <body name="left_link4" pos="0.018 0 0" quat="4.3297803e-17 -4.3297803e-17 -0.70710678 0.70710678" gravcomp="1">
+                  <inertial pos="0.00850411 -0.04718223 0.00941509" mass="1.6085" fullinertia="0.0058048 0.00223807 0.0053306 -0.00066669 -0.00012722 0.00070523" />
+                  <joint name="left_joint4" type="hinge" pos="0 0 0" axis="0 0 1" range="-2.4958208 1.012291" armature="0.05" damping="1.5" />
+                  <geom name="left_link4_visual" type="mesh" mesh="tianji_link4" group="1" contype="0" conaffinity="0" density="0" rgba="0.20 0.22 0.26 1" />
+                  <body name="left_link5" pos="0.018 -0.314 0" quat="4.3297803e-17 -4.3297803e-17 -0.70710678 0.70710678" gravcomp="1">
+                    <inertial pos="-0.00051127 -0.00101064 -0.11271739" mass="2.0883" fullinertia="0.00626603 0.00564387 0.00243632 4.009e-05 -5.338e-05 6.193e-05" />
+                    <joint name="left_joint5" type="hinge" pos="0 0 0" axis="0 0 1" range="-2.9321531 2.9321531" armature="0.02" damping="0.8" />
+                    <geom name="left_link5_visual" type="mesh" mesh="tianji_link5" group="1" contype="0" conaffinity="0" density="0" rgba="0.90 0.91 0.93 1" />
+                    <body name="left_link6" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" gravcomp="1">
+                      <inertial pos="0.00032659 -0.00531336 0.00030182" mass="0.72496" fullinertia="0.0004604 0.00051716 0.00042521 -1.89e-06 -8.3e-07 -3.46e-06" />
+                      <joint name="left_joint6" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.012291 1.012291" armature="0.02" damping="0.8" />
+                      <geom name="left_link6_visual" type="mesh" mesh="tianji_link6" group="1" contype="0" conaffinity="0" density="0" rgba="0.20 0.22 0.26 1" />
+                      <body name="left_link7" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" gravcomp="1">
+                        <inertial pos="-9.108e-05 -0.03153255 0.00889371" mass="0.68606" fullinertia="0.00173687 0.00089035 0.00139406 -3.45e-06 -1.16e-06 0.0003068" />
+                        <joint name="left_joint7" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.3613568 1.3613568" armature="0.02" damping="0.8" />
+                        <geom name="left_link7_visual" type="mesh" mesh="tianji_link7" group="1" contype="0" conaffinity="0" density="0" rgba="0.90 0.91 0.93 1" />
+                        <body name="left_hand_C_MC" pos="0 -0.101 0" quat="0 0 0.70710678 -0.70710678" gravcomp="1">
+                          <inertial pos="-0.00216 -0.00536 0.04011" quat="0.693082 0.0757241 -0.0659362 0.713831" mass="0.6506" diaginertia="0.000814964 0.000674248 0.00027314" />
+                          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_flange" />
+                          <geom pos="0 0 0.0005" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_wrist" name="left_wrist_visual" />
+                          <geom pos="0 0 0.0295" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_hand_C_MC_visual" name="left_hand_C_MC_visual" />
+                          <body name="left_thumb_CMC_VL" pos="0.01 -0.026 0.0509" quat="0.707105 0 0 -0.707108">
+                            <inertial pos="-0.00065 -0.0002 0" quat="0.557664 0.434754 -0.557664 0.434754" mass="0.0025" diaginertia="2.6e-07 2.12661e-07 1.34339e-07" />
+                            <joint name="left_thumb_CMC_FE" pos="0 0 0" axis="0 0 1" range="-0.1745 1.9199" class="CMC_joint" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_thumb_CMC_VL_visual" />
+                            <body name="left_thumb_MC" pos="0 -0.005 0" quat="0.65328 0.653282 -0.270598 0.270599">
+                              <inertial pos="0.03643 -0.01024 -0.00517" quat="0.154462 0.683763 0.151259 0.696943" mass="0.13587" diaginertia="4.69153e-05 4.29066e-05 1.92101e-05" />
+                              <joint name="left_thumb_CMC_AA" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" class="CMC_joint" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_thumb_MC_visual" name="left_thumb_MC_visual" />
+                              <body name="left_thumb_MCP_VL" pos="0.065 -0.006 -0.010392" quat="0.965926 -0.25882 0 0">
+                                <inertial pos="-1.29e-09 1.1e-10 0" quat="0.484363 0.515163 -0.484363 0.515163" mass="0.0025" diaginertia="2.6e-07 2.12661e-07 1.34339e-07" />
+                                <joint name="left_thumb_MCP_FE" pos="0 0 0" axis="0 0 1" range="-0.5236 1.3963" class="MCP_joint" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_thumb_MCP_VL_visual" />
+                                <body name="left_thumb_PP" quat="0.707105 0.707108 0 0">
+                                  <inertial pos="0.021256 -0.00095 0.00092" quat="0.511613 0.44358 0.554609 0.483631" mass="0.03078" diaginertia="6.08344e-06 5.91207e-06 1.22148e-06" />
+                                  <joint name="left_thumb_MCP_AA" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" class="MCP_joint" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_thumb_PP_visual" name="left_thumb_PP_visual" />
+                                  <body name="left_thumb_DP" pos="0.039 0 0" quat="0.707105 -0.707108 0 0">
+                                    <inertial pos="0.00823857 -0.00178179 -0.00099978" quat="-0.255976 0.71385 -0.187437 0.62431" mass="0.009981" diaginertia="1.09052e-06 1.04137e-06 2.95184e-07" />
+                                    <joint name="left_thumb_IP" pos="0 0 0" axis="0 0 1" range="0 1.7453" class="PIP_joint" />
+                                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_thumb_DP_visual" name="left_thumb_DP_visual" />
+                                    <geom quat="0.5 0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.18 0.72 0.65 1" mesh="left_sharpa_thumb_elastomer" />
+                                    <geom name="left_thumb_tip_col" type="capsule" fromto="0.016 0.0005 0 0.0235 0.0005 0" size="0.0072" group="3" contype="5" conaffinity="2" density="0" class="elastomer_geom" rgba="0.2 0.9 0.4 0.35" />
+                                    <site name="left_thumb_tip" pos="0.024 0.0072 0" size="0.004" rgba="1.0 0.3 0.2 0.9" group="4" />
+                                  </body>
+                                  <geom name="left_thumb_PP_col" type="capsule" fromto="0.010 0 0 0.032 0 0" size="0.0072" group="3" contype="5" conaffinity="2" density="0" rgba="0.5 0.5 0.9 0.25" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                          <body name="left_index_MCP_VL" pos="0.001 -0.0303 0.1254" quat="0.499998 -0.500002 -0.5 -0.5">
+                            <inertial pos="-0.0092 -0.0013 0" quat="0.479506 0.519686 -0.479506 0.519686" mass="0.00221" diaginertia="2.23e-07 1.77435e-07 1.09965e-07" />
+                            <joint name="left_index_MCP_FE" pos="0 0 0" axis="0 0 1" range="-0.17453293 1.5708" class="MCP_joint" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_MCP_VL_visual" name="left_index_MCP_VL_visual" />
+                            <body name="left_index_PP" quat="0.707105 0.707108 0 0">
+                              <inertial pos="0.027 -0.00055 -0.00068" quat="0.502719 0.479286 0.512565 0.504813" mass="0.04741" diaginertia="1.14061e-05 1.10467e-05 2.15425e-06" />
+                              <joint name="left_index_MCP_AA" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" class="MCP_joint" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_PP_visual" name="left_index_PP_visual" />
+                              <body name="left_index_MP" pos="0.047 0 0" quat="0.707105 -0.707108 0 0">
+                                <inertial pos="0.01212 -0.00116 0.00058" quat="-0.0266408 0.732558 -0.0189273 0.67992" mass="0.01824" diaginertia="2.00683e-06 1.9229e-06 5.68878e-07" />
+                                <joint name="left_index_PIP" pos="0 0 0" axis="0 0 1" range="0 1.7453" class="PIP_joint" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_MP_visual" name="left_index_MP_visual" />
+                                <body name="left_index_DP" pos="0.0315 0 0">
+                                  <inertial pos="0.0124885 -0.00257289 -0.000107611" quat="-0.0492916 0.716628 -0.0583643 0.693259" mass="0.004651" diaginertia="3.15336e-07 3.09757e-07 1.34861e-07" />
+                                  <joint name="left_index_DIP" pos="0 0 0" axis="0 0 1" range="0 1.3963" class="DIP_joint" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_DP_visual" name="left_index_DP_visual" />
+                                  <geom quat="0.5 0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.18 0.72 0.65 1" solref="0.06 0.9" mesh="left_sharpa_elastomer" name="left_index_elastomer_visual" />
+                                  <geom name="left_index_tip_col" type="capsule" fromto="0.013 0.001 0 0.021 0.001 0" size="0.0065" group="3" contype="5" conaffinity="2" density="0" class="elastomer_geom" rgba="0.2 0.9 0.4 0.35" />
+                                  <site name="left_index_tip" pos="0.022 0.0070 0" size="0.004" rgba="1.0 0.3 0.2 0.9" group="4" />
+                                </body>
+                                <geom name="left_index_MP_col" type="capsule" fromto="0.006 0 0 0.025 0 0" size="0.0062" group="3" contype="5" conaffinity="2" density="0" rgba="0.5 0.5 0.9 0.25" />
+                              </body>
+                            </body>
+                          </body>
+                          <body name="left_middle_MCP_VL" pos="0 -0.01 0.1284" quat="0.499998 -0.500002 -0.5 -0.5">
+                            <inertial pos="-0.0092 -0.0013 0" quat="0.479506 0.519686 -0.479506 0.519686" mass="0.00221" diaginertia="2.23e-07 1.77435e-07 1.09965e-07" />
+                            <joint name="left_middle_MCP_FE" pos="0 0 0" axis="0 0 1" range="-0.17453293 1.5708" class="MCP_joint" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_MCP_VL_visual" name="left_middle_MCP_VL_visual" />
+                            <body name="left_middle_PP" quat="0.707105 0.707108 0 0">
+                              <inertial pos="0.027 -0.00055 -0.00068" quat="0.502719 0.479286 0.512565 0.504813" mass="0.04741" diaginertia="1.14061e-05 1.10467e-05 2.15425e-06" />
+                              <joint name="left_middle_MCP_AA" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" class="MCP_joint" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_PP_visual" name="left_middle_PP_visual" />
+                              <body name="left_middle_MP" pos="0.047 0 0" quat="0.707105 -0.707108 0 0">
+                                <inertial pos="0.01212 -0.00116 0.00058" quat="-0.0266408 0.732558 -0.0189273 0.67992" mass="0.01824" diaginertia="2.00683e-06 1.9229e-06 5.68878e-07" />
+                                <joint name="left_middle_PIP" pos="0 0 0" axis="0 0 1" range="0 1.7453" class="PIP_joint" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_MP_visual" name="left_middle_MP_visual" />
+                                <body name="left_middle_DP" pos="0.0315 0 0">
+                                  <inertial pos="0.0124885 -0.00257289 -0.000107611" quat="-0.0492916 0.716628 -0.0583643 0.693259" mass="0.004651" diaginertia="3.15336e-07 3.09757e-07 1.34861e-07" />
+                                  <joint name="left_middle_DIP" pos="0 0 0" axis="0 0 1" range="0 1.3963" class="DIP_joint" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_DP_visual" name="left_middle_DP_visual" />
+                                  <geom quat="0.5 0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.18 0.72 0.65 1" solref="0.06 0.9" mesh="left_sharpa_elastomer" name="left_middle_elastomer_visual" />
+                                  <geom name="left_middle_tip_col" type="capsule" fromto="0.013 0.001 0 0.021 0.001 0" size="0.0065" group="3" contype="5" conaffinity="2" density="0" class="elastomer_geom" rgba="0.2 0.9 0.4 0.35" />
+                                  <site name="left_middle_tip" pos="0.022 0.0070 0" size="0.004" rgba="1.0 0.3 0.2 0.9" group="4" />
+                                </body>
+                                <geom name="left_middle_MP_col" type="capsule" fromto="0.006 0 0 0.025 0 0" size="0.0062" group="3" contype="5" conaffinity="2" density="0" rgba="0.5 0.5 0.9 0.25" />
+                              </body>
+                            </body>
+                          </body>
+                          <body name="left_ring_MCP_VL" pos="0.0015 0.0103 0.1224" quat="0.499998 -0.500002 -0.5 -0.5">
+                            <inertial pos="-0.0092 -0.0013 0" quat="0.479506 0.519686 -0.479506 0.519686" mass="0.00221" diaginertia="2.23e-07 1.77435e-07 1.09965e-07" />
+                            <joint name="left_ring_MCP_FE" pos="0 0 0" axis="0 0 1" range="-0.17453293 1.5708" class="MCP_joint" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_MCP_VL_visual" name="left_ring_MCP_VL_visual" />
+                            <body name="left_ring_PP" quat="0.707105 0.707108 0 0">
+                              <inertial pos="0.027 -0.00055 -0.00068" quat="0.502719 0.479286 0.512565 0.504813" mass="0.04741" diaginertia="1.14061e-05 1.10467e-05 2.15425e-06" />
+                              <joint name="left_ring_MCP_AA" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" class="MCP_joint" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_PP_visual" name="left_ring_PP_visual" />
+                              <body name="left_ring_MP" pos="0.047 0 0" quat="0.707105 -0.707108 0 0">
+                                <inertial pos="0.01212 -0.00116 0.00058" quat="-0.0266408 0.732558 -0.0189273 0.67992" mass="0.01824" diaginertia="2.00683e-06 1.9229e-06 5.68878e-07" />
+                                <joint name="left_ring_PIP" pos="0 0 0" axis="0 0 1" range="0 1.7453" class="PIP_joint" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_MP_visual" name="left_ring_MP_visual" />
+                                <body name="left_ring_DP" pos="0.0315 0 0">
+                                  <inertial pos="0.0124885 -0.00257289 -0.000107611" quat="-0.0492916 0.716628 -0.0583643 0.693259" mass="0.004651" diaginertia="3.15336e-07 3.09757e-07 1.34861e-07" />
+                                  <joint name="left_ring_DIP" pos="0 0 0" axis="0 0 1" range="0 1.3963" class="DIP_joint" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_DP_visual" name="left_ring_DP_visual" />
+                                  <geom quat="0.499998 0.5 -0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.18 0.72 0.65 1" solref="0.06 0.9" mesh="left_sharpa_elastomer" name="left_ring_elastomer_visual" />
+                                  <geom name="left_ring_tip_col" type="capsule" fromto="0.013 0.001 0 0.021 0.001 0" size="0.0065" group="3" contype="5" conaffinity="2" density="0" class="elastomer_geom" rgba="0.2 0.9 0.4 0.35" />
+                                  <site name="left_ring_tip" pos="0.022 0.0070 0" size="0.004" rgba="1.0 0.3 0.2 0.9" group="4" />
+                                </body>
+                                <geom name="left_ring_MP_col" type="capsule" fromto="0.006 0 0 0.025 0 0" size="0.0062" group="3" contype="5" conaffinity="2" density="0" rgba="0.5 0.5 0.9 0.25" />
+                              </body>
+                            </body>
+                          </body>
+                          <body name="left_pinky_MC" pos="0.01136 0.0263 0.1164" quat="1.34924e-11 3.67321e-06 -1 -3.67321e-06">
+                            <inertial pos="0.0107985 0.00598801 -0.0335125" quat="0.706956 0.000832392 0.0268047 0.706749" mass="0.12541" diaginertia="4.47765e-05 3.72569e-05 1.69876e-05" />
+                            <joint name="left_pinky_CMC" pos="0 0 0" axis="0 0 1" range="0 0.2618" class="PCMC_joint" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_pinky_MC_visual" name="left_pinky_MC_visual" />
+                            <body name="left_pinky_MCP_VL" pos="0.00836 0.0048 0" quat="0.499998 -0.5 0.5 0.500002">
+                              <inertial pos="-0.0092 -0.0013 0" quat="0.479506 0.519686 -0.479506 0.519686" mass="0.00221" diaginertia="2.23e-07 1.77435e-07 1.09965e-07" />
+                              <joint name="left_pinky_MCP_FE" pos="0 0 0" axis="0 0 1" range="-0.17453293 1.5708" class="MCP_joint" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_MCP_VL_visual" name="left_pinky_MCP_VL_visual" />
+                              <body name="left_pinky_PP" quat="0.707105 0.707108 0 0">
+                                <inertial pos="0.027 -0.00055 -0.00068" quat="0.502719 0.479286 0.512565 0.504813" mass="0.04741" diaginertia="1.14061e-05 1.10467e-05 2.15425e-06" />
+                                <joint name="left_pinky_MCP_AA" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" class="MCP_joint" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_PP_visual" name="left_pinky_PP_visual" />
+                                <body name="left_pinky_MP" pos="0.047 0 0" quat="0.707105 -0.707108 0 0">
+                                  <inertial pos="0.01212 -0.00116 0.00058" quat="-0.0266408 0.732558 -0.0189273 0.67992" mass="0.01824" diaginertia="2.00683e-06 1.9229e-06 5.68878e-07" />
+                                  <joint name="left_pinky_PIP" pos="0 0 0" axis="0 0 1" range="0 1.7453" class="PIP_joint" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_MP_visual" name="left_pinky_MP_visual" />
+                                  <body name="left_pinky_DP" pos="0.0315 0 0">
+                                    <inertial pos="0.0124885 -0.00257289 -0.000107611" quat="-0.0492916 0.716628 -0.0583643 0.693259" mass="0.004651" diaginertia="3.15336e-07 3.09757e-07 1.34861e-07" />
+                                    <joint name="left_pinky_DIP" pos="0 0 0" axis="0 0 1" range="0 1.3963" class="DIP_joint" />
+                                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="left_sharpa_left_DP_visual" name="left_pinky_DP_visual" />
+                                    <geom quat="0.5 0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.18 0.72 0.65 1" solref="0.06 0.9" mesh="left_sharpa_elastomer" name="left_pinky_elastomer_visual" />
+                                    <geom name="left_pinky_tip_col" type="capsule" fromto="0.013 0.001 0 0.021 0.001 0" size="0.0065" group="3" contype="5" conaffinity="2" density="0" class="elastomer_geom" rgba="0.2 0.9 0.4 0.35" />
+                                    <site name="left_pinky_tip" pos="0.022 0.0070 0" size="0.004" rgba="1.0 0.3 0.2 0.9" group="4" />
+                                  </body>
+                                  <geom name="left_pinky_MP_col" type="capsule" fromto="0.006 0 0 0.025 0 0" size="0.0062" group="3" contype="5" conaffinity="2" density="0" rgba="0.5 0.5 0.9 0.25" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                          <geom name="left_palm_col" type="box" pos="0 0 0.072" size="0.015 0.036 0.040" group="3" contype="5" conaffinity="2" density="0" rgba="0.3 0.5 0.9 0.3" />
+                          <site name="left_palm" pos="0 0 0.08" size="0.008" rgba="0.1 0.8 1.0 0.6" group="4" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="right_base_link" pos="0 -0.037 0.14" quat="0.70710528 0.70710828 0 0">
+          <inertial pos="0.00032267 4.798e-05 0.04066353" mass="1.1962" fullinertia="0.00107329 0.00107003 0.00127315 -1.68e-06 -1.05e-05 -3.43e-06" />
+          <geom name="right_base_visual" type="mesh" mesh="tianji_base" group="1" contype="0" conaffinity="0" density="0" rgba="0.22 0.24 0.28 1" />
+          <body name="right_link1" pos="0 0 0.1745" quat="1 0 0 0" gravcomp="1">
+            <inertial pos="2.347e-05 0.0055715 -0.03075998" mass="1.9705" fullinertia="0.00492293 0.00526513 0.00188107 5.5e-06 1.93e-06 0.00033232" />
+            <joint name="right_joint1" type="hinge" pos="0 0 0" axis="0 0 1" range="-3.1066861 3.1066861" armature="0.08" damping="2" />
+            <geom name="right_link1_visual" type="mesh" mesh="tianji_link1" group="1" contype="0" conaffinity="0" density="0" rgba="0.90 0.91 0.93 1" />
+            <body name="right_link2" pos="0 0 0" quat="0.70710678 0.70710678 0 0" gravcomp="1">
+              <inertial pos="0.00013483 0.0617046 0.00950639" mass="2.24398" fullinertia="0.01194933 0.00361581 0.01098356 3.36e-06 9.1e-07 -0.00132804" />
+              <joint name="right_joint2" type="hinge" pos="0 0 0" axis="0 0 1" range="-2.0594885 2.0594885" armature="0.08" damping="2" />
+              <geom name="right_link2_visual" type="mesh" mesh="tianji_link2_r" group="1" contype="0" conaffinity="0" density="0" rgba="0.20 0.22 0.26 1" />
+              <body name="right_link3" pos="0 0.287 0" quat="0.70710678 -0.70710678 0 0" gravcomp="1">
+                <inertial pos="0.00968562 0.00246599 -0.04627302" mass="1.9242" fullinertia="0.00718224 0.00762563 0.00178597 4.413e-05 0.00089552 0.00022096" />
+                <joint name="right_joint3" type="hinge" pos="0 0 0" axis="0 0 1" range="-2.9321531 2.9321531" armature="0.05" damping="1.5" />
+                <geom name="right_link3_visual" type="mesh" mesh="tianji_link3" group="1" contype="0" conaffinity="0" density="0" rgba="0.90 0.91 0.93 1" />
+                <body name="right_link4" pos="0.018 0 0" quat="4.3297803e-17 -4.3297803e-17 -0.70710678 0.70710678" gravcomp="1">
+                  <inertial pos="0.00850411 -0.04718223 0.00941509" mass="1.6085" fullinertia="0.0058048 0.00223807 0.0053306 -0.00066669 -0.00012722 0.00070523" />
+                  <joint name="right_joint4" type="hinge" pos="0 0 0" axis="0 0 1" range="-2.4958208 1.012291" armature="0.05" damping="1.5" />
+                  <geom name="right_link4_visual" type="mesh" mesh="tianji_link4" group="1" contype="0" conaffinity="0" density="0" rgba="0.20 0.22 0.26 1" />
+                  <body name="right_link5" pos="0.018 -0.314 0" quat="4.3297803e-17 -4.3297803e-17 -0.70710678 0.70710678" gravcomp="1">
+                    <inertial pos="0.00051127 0.00101064 -0.11271739" mass="2.0883" fullinertia="0.00626603 0.00564387 0.00243632 4.009e-05 5.338e-05 -6.193e-05" />
+                    <joint name="right_joint5" type="hinge" pos="0 0 0" axis="0 0 1" range="-2.9321531 2.9321531" armature="0.02" damping="0.8" />
+                    <geom name="right_link5_visual" type="mesh" mesh="tianji_link5_r" group="1" contype="0" conaffinity="0" density="0" rgba="0.90 0.91 0.93 1" />
+                    <body name="right_link6" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" gravcomp="1">
+                      <inertial pos="0.00032659 0.00531336 -0.00030182" mass="0.72496" fullinertia="0.0004604 0.00051716 0.00042521 1.89e-06 8.3e-07 -3.46e-06" />
+                      <joint name="right_joint6" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.012291 1.012291" armature="0.02" damping="0.8" />
+                      <geom name="right_link6_visual" type="mesh" mesh="tianji_link6" group="1" contype="0" conaffinity="0" density="0" rgba="0.20 0.22 0.26 1" />
+                      <body name="right_link7" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" gravcomp="1">
+                        <inertial pos="-9.108e-05 -0.03153255 0.00889371" mass="0.68606" fullinertia="0.00173687 0.00089035 0.00139406 -3.45e-06 -1.16e-06 0.0003068" />
+                        <joint name="right_joint7" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.3613568 1.3613568" armature="0.02" damping="0.8" />
+                        <geom name="right_link7_visual" type="mesh" mesh="tianji_link7_r" group="1" contype="0" conaffinity="0" density="0" rgba="0.90 0.91 0.93 1" />
+                        <body name="right_hand_C_MC" pos="0 -0.101 0" quat="0.70710678 0.70710678 0 0" gravcomp="1">
+                          <inertial pos="-0.00216 0.00536 0.04011" quat="0.713832 -0.0659364 0.0757239 0.693082" mass="0.6506" diaginertia="0.000814964 0.000674257 0.00027314" />
+                          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_flange" />
+                          <geom pos="0 0 0.0005" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_wrist" name="right_wrist_visual" />
+                          <geom pos="0 0 0.0295" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_hand_C_MC_visual" name="right_hand_C_MC_visual" />
+                          <body name="right_thumb_CMC_VL" pos="0.01 0.026 0.0509" quat="-2.59734e-06 0.707105 0.707108 -2.59735e-06">
+                            <inertial pos="-0.00065 0.0002 0" quat="0.434754 0.557664 -0.434754 0.557664" mass="0.0025" diaginertia="2.6e-07 2.12661e-07 1.34339e-07" />
+                            <joint name="right_thumb_CMC_FE" pos="0 0 0" axis="0 0 1" range="-0.1745 1.9199" class="CMC_joint" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_thumb_CMC_VL_visual" />
+                            <body name="right_thumb_MC" pos="0 -0.005 0" quat="0.65328 -0.653282 0.270598 0.270599">
+                              <inertial pos="0.03643 -0.01024 0.00517" quat="-0.151259 0.696943 -0.154462 0.683763" mass="0.13587" diaginertia="4.69153e-05 4.29066e-05 1.92101e-05" />
+                              <joint name="right_thumb_CMC_AA" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" class="CMC_joint" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_thumb_MC_visual" name="right_thumb_MC_visual" />
+                              <body name="right_thumb_MCP_VL" pos="0.065 -0.006 0.010392" quat="0.965926 0.25882 0 0">
+                                <inertial pos="-1.29e-09 -1.1e-10 0" quat="0.515163 0.484363 -0.515163 0.484363" mass="0.0025" diaginertia="2.6e-07 2.12661e-07 1.34339e-07" />
+                                <joint name="right_thumb_MCP_FE" pos="0 0 0" axis="0 0 1" range="-0.5236 1.3963" class="MCP_joint" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_thumb_MCP_VL_visual" />
+                                <body name="right_thumb_PP" quat="0.707105 -0.707108 0 0">
+                                  <inertial pos="0.021256 -0.00095 -0.00092" quat="0.44358 0.511613 0.483631 0.554609" mass="0.03078" diaginertia="6.08344e-06 5.91207e-06 1.22148e-06" />
+                                  <joint name="right_thumb_MCP_AA" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" class="MCP_joint" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_thumb_PP_visual" name="right_thumb_PP_visual" />
+                                  <body name="right_thumb_DP" pos="0.039 0 0" quat="0.707105 0.707108 0 0">
+                                    <inertial pos="0.00821817 -0.00177722 -0.000997218" quat="-0.255985 0.713848 -0.187441 0.624306" mass="0.007981" diaginertia="1.0905e-06 1.04136e-06 2.95182e-07" />
+                                    <joint name="right_thumb_IP" pos="0 0 0" axis="0 0 1" range="0 1.7453" class="PIP_joint" />
+                                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_thumb_DP_visual" name="right_thumb_DP_visual" />
+                                    <geom quat="0.499998 0.5 -0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.18 0.72 0.65 1" mesh="right_sharpa_thumb_elastomer" name="right_thumb_elastomer_visual" />
+                                    <geom name="right_thumb_tip_col" type="capsule" fromto="0.016 0.0005 0 0.0235 0.0005 0" size="0.0072" group="3" contype="3" conaffinity="4" density="0" class="elastomer_geom" rgba="0.2 0.9 0.4 0.35" />
+                                    <site name="right_thumb_tip" pos="0.024 0.0072 0" size="0.004" rgba="1.0 0.3 0.2 0.9" group="4" />
+                                  </body>
+                                  <geom name="right_thumb_PP_col" type="capsule" fromto="0.010 0 0 0.032 0 0" size="0.0072" group="3" contype="3" conaffinity="4" density="0" rgba="0.5 0.5 0.9 0.25" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                          <body name="right_index_MCP_VL" pos="0.001 0.0303 0.1254" quat="0.499998 -0.500002 -0.5 -0.5">
+                            <inertial pos="-0.0092 0.0013 0" quat="0.519686 0.479506 -0.519686 0.479506" mass="0.00221" diaginertia="2.23e-07 1.77435e-07 1.09965e-07" />
+                            <joint name="right_index_MCP_FE" pos="0 0 0" axis="0 0 1" range="-0.17453293 1.5708" class="MCP_joint" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_MCP_VL_visual" />
+                            <body name="right_index_PP" quat="0.707105 -0.707108 0 0">
+                              <inertial pos="0.027 0.00055 0.00068" quat="0.512565 0.504813 0.502719 0.479286" mass="0.04741" diaginertia="1.14061e-05 1.10467e-05 2.15425e-06" />
+                              <joint name="right_index_MCP_AA" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" class="MCP_joint" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_PP_visual" name="right_index_PP_visual" />
+                              <body name="right_index_MP" pos="0.047 0 0" quat="0.707105 0.707108 0 0">
+                                <inertial pos="0.01212 -0.00116 0.00058" quat="-0.0266408 0.732558 -0.0189273 0.67992" mass="0.01824" diaginertia="2.00683e-06 1.9229e-06 5.68878e-07" />
+                                <joint name="right_index_PIP" pos="0 0 0" axis="0 0 1" range="0 1.7453" class="PIP_joint" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_MP_visual" name="right_index_MP_visual" />
+                                <body name="right_index_DP" pos="0.0315 0 0">
+                                  <inertial pos="0.0124885 -0.00257289 -0.000107611" quat="-0.0492916 0.716628 -0.0583643 0.693259" mass="0.004651" diaginertia="3.15336e-07 3.09757e-07 1.34861e-07" />
+                                  <joint name="right_index_DIP" pos="0 0 0" axis="0 0 1" range="0 1.3963" class="DIP_joint" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_DP_visual" name="right_index_DP_visual" />
+                                  <geom quat="0.499998 0.5 -0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.18 0.72 0.65 1" mesh="right_sharpa_elastomer" name="right_index_elastomer_visual" />
+                                  <geom name="right_index_tip_col" type="capsule" fromto="0.013 0.001 0 0.021 0.001 0" size="0.0065" group="3" contype="3" conaffinity="4" density="0" class="elastomer_geom" rgba="0.2 0.9 0.4 0.35" />
+                                  <site name="right_index_tip" pos="0.022 0.0070 0" size="0.004" rgba="1.0 0.3 0.2 0.9" group="4" />
+                                </body>
+                                <geom name="right_index_MP_col" type="capsule" fromto="0.006 0 0 0.025 0 0" size="0.0062" group="3" contype="3" conaffinity="4" density="0" rgba="0.5 0.5 0.9 0.25" />
+                              </body>
+                            </body>
+                          </body>
+                          <body name="right_middle_MCP_VL" pos="0 0.01 0.1284" quat="0.499998 -0.500002 -0.5 -0.5">
+                            <inertial pos="-0.0092 0.0013 0" quat="0.519686 0.479506 -0.519686 0.479506" mass="0.00221" diaginertia="2.23e-07 1.77435e-07 1.09965e-07" />
+                            <joint name="right_middle_MCP_FE" pos="0 0 0" axis="0 0 1" range="-0.17453293 1.5708" class="MCP_joint" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_MCP_VL_visual" />
+                            <body name="right_middle_PP" quat="0.707105 -0.707108 0 0">
+                              <inertial pos="0.027 0.00055 0.00068" quat="0.512565 0.504813 0.502719 0.479286" mass="0.04741" diaginertia="1.14061e-05 1.10467e-05 2.15425e-06" />
+                              <joint name="right_middle_MCP_AA" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" class="MCP_joint" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_PP_visual" name="right_middle_PP_visual" />
+                              <body name="right_middle_MP" pos="0.047 0 0" quat="0.707105 0.707108 0 0">
+                                <inertial pos="0.01212 -0.00116 0.00058" quat="-0.0266408 0.732558 -0.0189273 0.67992" mass="0.01824" diaginertia="2.00683e-06 1.9229e-06 5.68878e-07" />
+                                <joint name="right_middle_PIP" pos="0 0 0" axis="0 0 1" range="0 1.7453" class="PIP_joint" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_MP_visual" name="right_middle_MP_visual" />
+                                <body name="right_middle_DP" pos="0.0315 0 0">
+                                  <inertial pos="0.0124885 -0.00257289 -0.000107611" quat="-0.0492916 0.716628 -0.0583643 0.693259" mass="0.004651" diaginertia="3.15336e-07 3.09757e-07 1.34861e-07" />
+                                  <joint name="right_middle_DIP" pos="0 0 0" axis="0 0 1" range="0 1.3963" class="DIP_joint" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_DP_visual" name="right_middle_DP_visual" />
+                                  <geom quat="0.5 0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.18 0.72 0.65 1" mesh="right_sharpa_elastomer" name="right_middle_elastomer_visual" />
+                                  <geom name="right_middle_tip_col" type="capsule" fromto="0.013 0.001 0 0.021 0.001 0" size="0.0065" group="3" contype="3" conaffinity="4" density="0" class="elastomer_geom" rgba="0.2 0.9 0.4 0.35" />
+                                  <site name="right_middle_tip" pos="0.022 0.0070 0" size="0.004" rgba="1.0 0.3 0.2 0.9" group="4" />
+                                </body>
+                                <geom name="right_middle_MP_col" type="capsule" fromto="0.006 0 0 0.025 0 0" size="0.0062" group="3" contype="3" conaffinity="4" density="0" rgba="0.5 0.5 0.9 0.25" />
+                              </body>
+                            </body>
+                          </body>
+                          <body name="right_ring_MCP_VL" pos="0.0015 -0.0103 0.1224" quat="0.499998 -0.500002 -0.5 -0.5">
+                            <inertial pos="-0.0092 0.0013 0" quat="0.519686 0.479506 -0.519686 0.479506" mass="0.00221" diaginertia="2.23e-07 1.77435e-07 1.09965e-07" />
+                            <joint name="right_ring_MCP_FE" pos="0 0 0" axis="0 0 1" range="-0.17453293 1.5708" class="MCP_joint" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_MCP_VL_visual" />
+                            <body name="right_ring_PP" quat="0.707105 -0.707108 0 0">
+                              <inertial pos="0.027 0.00055 0.00068" quat="0.512565 0.504813 0.502719 0.479286" mass="0.04741" diaginertia="1.14061e-05 1.10467e-05 2.15425e-06" />
+                              <joint name="right_ring_MCP_AA" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" class="MCP_joint" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_PP_visual" name="right_ring_PP_visual" />
+                              <body name="right_ring_MP" pos="0.047 0 0" quat="0.707105 0.707108 0 0">
+                                <inertial pos="0.01212 -0.00116 0.00058" quat="-0.0266408 0.732558 -0.0189273 0.67992" mass="0.01824" diaginertia="2.00683e-06 1.9229e-06 5.68878e-07" />
+                                <joint name="right_ring_PIP" pos="0 0 0" axis="0 0 1" range="0 1.7453" class="PIP_joint" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_MP_visual" name="right_ring_MP_visual" />
+                                <body name="right_ring_DP" pos="0.0315 0 0">
+                                  <inertial pos="0.0124885 -0.00257289 -0.000107611" quat="-0.0492916 0.716628 -0.0583643 0.693259" mass="0.004651" diaginertia="3.15336e-07 3.09757e-07 1.34861e-07" />
+                                  <joint name="right_ring_DIP" pos="0 0 0" axis="0 0 1" range="0 1.3963" class="DIP_joint" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_DP_visual" name="right_ring_DP_visual" />
+                                  <geom quat="0.499998 0.5 -0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.18 0.72 0.65 1" mesh="right_sharpa_elastomer" name="right_ring_elastomer_visual" />
+                                  <geom name="right_ring_tip_col" type="capsule" fromto="0.013 0.001 0 0.021 0.001 0" size="0.0065" group="3" contype="3" conaffinity="4" density="0" class="elastomer_geom" rgba="0.2 0.9 0.4 0.35" />
+                                  <site name="right_ring_tip" pos="0.022 0.0070 0" size="0.004" rgba="1.0 0.3 0.2 0.9" group="4" />
+                                </body>
+                                <geom name="right_ring_MP_col" type="capsule" fromto="0.006 0 0 0.025 0 0" size="0.0062" group="3" contype="3" conaffinity="4" density="0" rgba="0.5 0.5 0.9 0.25" />
+                              </body>
+                            </body>
+                          </body>
+                          <body name="right_pinky_MC" pos="0.01136 -0.0263 0.1164" quat="-3.67321e-06 0 0 1">
+                            <inertial pos="0.0107985 0.00598801 -0.0335125" quat="0.706956 -0.000832392 -0.0268047 0.706749" mass="0.12541" diaginertia="4.47765e-05 3.72569e-05 1.69876e-05" />
+                            <joint name="right_pinky_CMC" pos="0 0 0" axis="0 0 1" range="0 0.2618" class="PCMC_joint" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_pinky_MC_visual" name="right_pinky_MC_visual" />
+                            <body name="right_pinky_MCP_VL" pos="0.00836 0.0048 0" quat="0.499998 0.5 -0.5 0.500002">
+                              <inertial pos="-0.0092 0.0013 0" quat="0.519686 0.479506 -0.519686 0.479506" mass="0.00221" diaginertia="2.23e-07 1.77435e-07 1.09965e-07" />
+                              <joint name="right_pinky_MCP_FE" pos="0 0 0" axis="0 0 1" range="-0.17453293 1.5708" class="MCP_joint" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_MCP_VL_visual" />
+                              <body name="right_pinky_PP" quat="0.707105 -0.707108 0 0">
+                                <inertial pos="0.027 0.00055 0.00068" quat="0.512565 0.504813 0.502719 0.479286" mass="0.04741" diaginertia="1.14061e-05 1.10467e-05 2.15425e-06" />
+                                <joint name="right_pinky_MCP_AA" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" class="MCP_joint" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_PP_visual" name="right_pinky_PP_visual" />
+                                <body name="right_pinky_MP" pos="0.047 0 0" quat="0.707105 0.707108 0 0">
+                                  <inertial pos="0.01212 -0.00116 0.00058" quat="-0.0266408 0.732558 -0.0189273 0.67992" mass="0.01824" diaginertia="2.00683e-06 1.9229e-06 5.68878e-07" />
+                                  <joint name="right_pinky_PIP" pos="0 0 0" axis="0 0 1" range="0 1.7453" class="PIP_joint" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_MP_visual" name="right_pinky_MP_visual" />
+                                  <body name="right_pinky_DP" pos="0.0315 0 0">
+                                    <inertial pos="0.0124885 -0.00257289 -0.000107611" quat="-0.0492916 0.716628 -0.0583643 0.693259" mass="0.004651" diaginertia="3.15336e-07 3.09757e-07 1.34861e-07" />
+                                    <joint name="right_pinky_DIP" pos="0 0 0" axis="0 0 1" range="0 1.3963" class="DIP_joint" />
+                                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86 0.88 0.92 1" mesh="right_sharpa_right_DP_visual" name="right_pinky_DP_visual" />
+                                    <geom quat="0.499998 0.5 -0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.18 0.72 0.65 1" mesh="right_sharpa_elastomer" name="right_pinky_elastomer_visual" />
+                                    <geom name="right_pinky_tip_col" type="capsule" fromto="0.013 0.001 0 0.021 0.001 0" size="0.0065" group="3" contype="3" conaffinity="4" density="0" class="elastomer_geom" rgba="0.2 0.9 0.4 0.35" />
+                                    <site name="right_pinky_tip" pos="0.022 0.0070 0" size="0.004" rgba="1.0 0.3 0.2 0.9" group="4" />
+                                  </body>
+                                  <geom name="right_pinky_MP_col" type="capsule" fromto="0.006 0 0 0.025 0 0" size="0.0062" group="3" contype="3" conaffinity="4" density="0" rgba="0.5 0.5 0.9 0.25" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                          <geom name="right_palm_col" type="box" pos="0 0 0.072" size="0.015 0.036 0.040" group="3" contype="3" conaffinity="4" density="0" rgba="0.3 0.5 0.9 0.3" />
+                          <site name="right_palm" pos="0 0 0.08" size="0.008" rgba="0.1 0.8 1.0 0.6" group="4" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="left_joint1_ctrl" joint="left_joint1" kp="400" kv="40" ctrlrange="-3.1066861 3.1066861" forcerange="-108 108" />
+    <position name="left_joint2_ctrl" joint="left_joint2" kp="400" kv="40" ctrlrange="-2.0594885 2.0594885" forcerange="-108 108" />
+    <position name="left_joint3_ctrl" joint="left_joint3" kp="300" kv="30" ctrlrange="-2.9321531 2.9321531" forcerange="-66 66" />
+    <position name="left_joint4_ctrl" joint="left_joint4" kp="300" kv="30" ctrlrange="-2.4958208 1.012291" forcerange="-66 66" />
+    <position name="left_joint5_ctrl" joint="left_joint5" kp="140" kv="14" ctrlrange="-2.9321531 2.9321531" forcerange="-18 18" />
+    <position name="left_joint6_ctrl" joint="left_joint6" kp="140" kv="14" ctrlrange="-1.012291 1.012291" forcerange="-18 18" />
+    <position name="left_joint7_ctrl" joint="left_joint7" kp="140" kv="14" ctrlrange="-1.3613568 1.3613568" forcerange="-18 18" />
+    <position name="left_thumb_CMC_FE_ctrl" joint="left_thumb_CMC_FE" kp="6.95" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_thumb_CMC_AA_ctrl" joint="left_thumb_CMC_AA" kp="13.2" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_thumb_MCP_FE_ctrl" joint="left_thumb_MCP_FE" kp="4.76" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_thumb_MCP_AA_ctrl" joint="left_thumb_MCP_AA" kp="6.62" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_thumb_IP_ctrl" joint="left_thumb_IP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_index_MCP_FE_ctrl" joint="left_index_MCP_FE" kp="4.76" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_index_MCP_AA_ctrl" joint="left_index_MCP_AA" kp="6.62" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_index_PIP_ctrl" joint="left_index_PIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_index_DIP_ctrl" joint="left_index_DIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_middle_MCP_FE_ctrl" joint="left_middle_MCP_FE" kp="4.76" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_middle_MCP_AA_ctrl" joint="left_middle_MCP_AA" kp="6.62" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_middle_PIP_ctrl" joint="left_middle_PIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_middle_DIP_ctrl" joint="left_middle_DIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_ring_MCP_FE_ctrl" joint="left_ring_MCP_FE" kp="4.76" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_ring_MCP_AA_ctrl" joint="left_ring_MCP_AA" kp="6.62" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_ring_PIP_ctrl" joint="left_ring_PIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_ring_DIP_ctrl" joint="left_ring_DIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_pinky_CMC_ctrl" joint="left_pinky_CMC" kp="1.38" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_pinky_MCP_FE_ctrl" joint="left_pinky_MCP_FE" kp="4.76" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_pinky_MCP_AA_ctrl" joint="left_pinky_MCP_AA" kp="6.62" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_pinky_PIP_ctrl" joint="left_pinky_PIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="left_pinky_DIP_ctrl" joint="left_pinky_DIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_joint1_ctrl" joint="right_joint1" kp="400" kv="40" ctrlrange="-3.1066861 3.1066861" forcerange="-108 108" />
+    <position name="right_joint2_ctrl" joint="right_joint2" kp="400" kv="40" ctrlrange="-2.0594885 2.0594885" forcerange="-108 108" />
+    <position name="right_joint3_ctrl" joint="right_joint3" kp="300" kv="30" ctrlrange="-2.9321531 2.9321531" forcerange="-66 66" />
+    <position name="right_joint4_ctrl" joint="right_joint4" kp="300" kv="30" ctrlrange="-2.4958208 1.012291" forcerange="-66 66" />
+    <position name="right_joint5_ctrl" joint="right_joint5" kp="140" kv="14" ctrlrange="-2.9321531 2.9321531" forcerange="-18 18" />
+    <position name="right_joint6_ctrl" joint="right_joint6" kp="140" kv="14" ctrlrange="-1.012291 1.012291" forcerange="-18 18" />
+    <position name="right_joint7_ctrl" joint="right_joint7" kp="140" kv="14" ctrlrange="-1.3613568 1.3613568" forcerange="-18 18" />
+    <position name="right_thumb_CMC_FE_ctrl" joint="right_thumb_CMC_FE" kp="6.95" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_thumb_CMC_AA_ctrl" joint="right_thumb_CMC_AA" kp="13.2" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_thumb_MCP_FE_ctrl" joint="right_thumb_MCP_FE" kp="4.76" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_thumb_MCP_AA_ctrl" joint="right_thumb_MCP_AA" kp="6.62" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_thumb_IP_ctrl" joint="right_thumb_IP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_index_MCP_FE_ctrl" joint="right_index_MCP_FE" kp="4.76" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_index_MCP_AA_ctrl" joint="right_index_MCP_AA" kp="6.62" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_index_PIP_ctrl" joint="right_index_PIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_index_DIP_ctrl" joint="right_index_DIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_middle_MCP_FE_ctrl" joint="right_middle_MCP_FE" kp="4.76" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_middle_MCP_AA_ctrl" joint="right_middle_MCP_AA" kp="6.62" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_middle_PIP_ctrl" joint="right_middle_PIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_middle_DIP_ctrl" joint="right_middle_DIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_ring_MCP_FE_ctrl" joint="right_ring_MCP_FE" kp="4.76" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_ring_MCP_AA_ctrl" joint="right_ring_MCP_AA" kp="6.62" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_ring_PIP_ctrl" joint="right_ring_PIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_ring_DIP_ctrl" joint="right_ring_DIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_pinky_CMC_ctrl" joint="right_pinky_CMC" kp="1.38" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_pinky_MCP_FE_ctrl" joint="right_pinky_MCP_FE" kp="4.76" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_pinky_MCP_AA_ctrl" joint="right_pinky_MCP_AA" kp="6.62" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_pinky_PIP_ctrl" joint="right_pinky_PIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+    <position name="right_pinky_DIP_ctrl" joint="right_pinky_DIP" kp="1.8" dampratio="0.9" inheritrange="1.0" forcerange="-5.0 5.0" />
+  </actuator>
+  <contact>
+    <exclude body1="left_hand_C_MC" body2="left_thumb_CMC_VL" />
+    <exclude body1="left_hand_C_MC" body2="left_thumb_MC" />
+    <exclude body1="left_thumb_MC" body2="left_thumb_MCP_VL" />
+    <exclude body1="left_thumb_MC" body2="left_thumb_PP" />
+    <exclude body1="left_thumb_MCP_VL" body2="left_thumb_PP" />
+    <exclude body1="left_thumb_PP" body2="left_thumb_DP" />
+    <exclude body1="left_hand_C_MC" body2="left_index_MCP_VL" />
+    <exclude body1="left_hand_C_MC" body2="left_index_PP" />
+    <exclude body1="left_index_MCP_VL" body2="left_index_PP" />
+    <exclude body1="left_index_PP" body2="left_index_MP" />
+    <exclude body1="left_index_MP" body2="left_index_DP" />
+    <exclude body1="left_hand_C_MC" body2="left_middle_MCP_VL" />
+    <exclude body1="left_hand_C_MC" body2="left_middle_PP" />
+    <exclude body1="left_middle_MCP_VL" body2="left_middle_PP" />
+    <exclude body1="left_middle_PP" body2="left_middle_MP" />
+    <exclude body1="left_middle_MP" body2="left_middle_DP" />
+    <exclude body1="left_hand_C_MC" body2="left_ring_MCP_VL" />
+    <exclude body1="left_hand_C_MC" body2="left_ring_PP" />
+    <exclude body1="left_ring_MCP_VL" body2="left_ring_PP" />
+    <exclude body1="left_ring_PP" body2="left_ring_MP" />
+    <exclude body1="left_ring_MP" body2="left_ring_DP" />
+    <exclude body1="left_hand_C_MC" body2="left_pinky_MC" />
+    <exclude body1="left_pinky_MC" body2="left_pinky_MCP_VL" />
+    <exclude body1="left_pinky_MC" body2="left_pinky_PP" />
+    <exclude body1="left_pinky_MCP_VL" body2="left_pinky_PP" />
+    <exclude body1="left_pinky_PP" body2="left_pinky_MP" />
+    <exclude body1="left_pinky_MP" body2="left_pinky_DP" />
+    <exclude body1="right_hand_C_MC" body2="right_thumb_CMC_VL" />
+    <exclude body1="right_hand_C_MC" body2="right_thumb_MC" />
+    <exclude body1="right_thumb_MC" body2="right_thumb_MCP_VL" />
+    <exclude body1="right_thumb_MC" body2="right_thumb_PP" />
+    <exclude body1="right_thumb_MCP_VL" body2="right_thumb_PP" />
+    <exclude body1="right_thumb_PP" body2="right_thumb_DP" />
+    <exclude body1="right_hand_C_MC" body2="right_index_MCP_VL" />
+    <exclude body1="right_hand_C_MC" body2="right_index_PP" />
+    <exclude body1="right_index_MCP_VL" body2="right_index_PP" />
+    <exclude body1="right_index_PP" body2="right_index_MP" />
+    <exclude body1="right_index_MP" body2="right_index_DP" />
+    <exclude body1="right_hand_C_MC" body2="right_middle_MCP_VL" />
+    <exclude body1="right_hand_C_MC" body2="right_middle_PP" />
+    <exclude body1="right_middle_MCP_VL" body2="right_middle_PP" />
+    <exclude body1="right_middle_PP" body2="right_middle_MP" />
+    <exclude body1="right_middle_MP" body2="right_middle_DP" />
+    <exclude body1="right_hand_C_MC" body2="right_ring_MCP_VL" />
+    <exclude body1="right_hand_C_MC" body2="right_ring_PP" />
+    <exclude body1="right_ring_MCP_VL" body2="right_ring_PP" />
+    <exclude body1="right_ring_PP" body2="right_ring_MP" />
+    <exclude body1="right_ring_MP" body2="right_ring_DP" />
+    <exclude body1="right_hand_C_MC" body2="right_pinky_MC" />
+    <exclude body1="right_pinky_MC" body2="right_pinky_MCP_VL" />
+    <exclude body1="right_pinky_MC" body2="right_pinky_PP" />
+    <exclude body1="right_pinky_MCP_VL" body2="right_pinky_PP" />
+    <exclude body1="right_pinky_PP" body2="right_pinky_MP" />
+    <exclude body1="right_pinky_MP" body2="right_pinky_DP" />
+  </contact>
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6639633 1.2569822 1.9872656 -2.125029 1.5019623 0.51167282 -0.64255609 0.45 0.05 0.25 0 0.2 0.35 0 0.45 0.2 0.38 0 0.48 0.2 0.36 0 0.46 0.2 0.05 0.3 0 0.4 0.18 1.6554989 1.2801006 -1.9763433 -2.1241577 -1.5194979 0.4917765 0.64501469 0.45 0.05 0.25 0 0.2 0.35 0 0.45 0.2 0.38 0 0.48 0.2 0.36 0 0.46 0.2 0.05 0.3 0 0.4 0.18" ctrl="-1.6639633 1.2569822 1.9872656 -2.125029 1.5019623 0.51167282 -0.64255609 0.45 0.05 0.25 0 0.2 0.35 0 0.45 0.2 0.38 0 0.48 0.2 0.36 0 0.46 0.2 0.05 0.3 0 0.4 0.18 1.6554989 1.2801006 -1.9763433 -2.1241577 -1.5194979 0.4917765 0.64501469 0.45 0.05 0.25 0 0.2 0.35 0 0.45 0.2 0.38 0 0.48 0.2 0.36 0 0.46 0.2 0.05 0.3 0 0.4 0.18" />
+  </keyframe>
+</mujoco>

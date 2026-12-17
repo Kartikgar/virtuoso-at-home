@@ -1,0 +1,37 @@
+# Virtual environments & local tools
+.venv/
+.venv_xmimic/
+.tools/
+
+# Cloned upstream robot & framework repos (recreated by setup scripts)
+third_party/
+
+# Generated visual STL meshes converted from third_party/robot-descriptions-tianji (recreated by build_scene.py)
+assets/meshes/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Training checkpoints, logs, and rendered video/audio outputs
+checkpoints/
+checkpoints_*/
+logs/
+logs_*/
+outputs/
+xmimic_port/outputs/
+*.pt
+*.pth
+*.npz
+*.mp4
+*.wav
+
+# OS / editor noise
+.DS_Store
+*.swp
+*.swo
